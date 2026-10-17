@@ -1,0 +1,102 @@
+#!/bin/sh
+case $0 in
+    */*) genefox_script_dir=${0%/*} ;;
+    *) genefox_script_dir=. ;;
+esac
+# shellcheck source-path=SCRIPTDIR
+# shellcheck source=genefox-locate.sh
+. "$genefox_script_dir/genefox-locate.sh"
+genefox_quiet=false
+case $# in
+    0) ;;
+    1) if [ "$1" = '--quiet' ]; then genefox_quiet=true; else
+        printf '%s\n' 'usage: genefox-check [--quiet]' >&2; exit 1
+       fi ;;
+    *) printf '%s\n' 'usage: genefox-check [--quiet]' >&2; exit 1 ;;
+esac
+if ! genefox_executable=$(genefox_locate); then
+    printf '%s\n' 'genefox not found: ask to run bin/genefox-install from the installed plugin root (bin/genefox-install.cmd on Windows), or set GENEFOX_BIN' >&2
+    exit 1
+fi
+genefox_prepare_environment "$genefox_executable"
+# Match MCPStdioServer.serverVersion: this plugin requires the 1.1.0 tool surface.
+genefox_minimum_version=1.1.0
+# Current CLI versions answer without resources, models or an MCP startup. The old
+# startup-line fallback keeps the minimum check usable with CLIs lacking --version.
+genefox_reported=$("$genefox_executable" --version 2>/dev/null)
+genefox_version='version unavailable'
+case $genefox_reported in
+    'genefox '*) genefox_version=${genefox_reported#genefox } ;;
+    *)
+        # EOF performs no tool call or network request.
+        genefox_startup=$("$genefox_executable" mcp </dev/null 2>&1 >/dev/null)
+        while IFS= read -r genefox_line; do
+            case $genefox_line in
+                'genefox mcp: '*' version='*) genefox_version=${genefox_line##* version=} ;;
+            esac
+        done <<EOF_VERSION
+$genefox_startup
+EOF_VERSION
+        ;;
+esac
+# Compare numeric components by length first: arbitrarily long valid SemVer components
+# never overflow shell arithmetic. Equal lengths reach numeric comparison only when the
+# length equals a component of the controlled minimum version (one digit today).
+genefox_version_meets_minimum() {
+    genefox_core=${1%%+*}
+    genefox_prerelease=false
+    case $genefox_core in
+        *-*) genefox_prerelease=true; genefox_core=${genefox_core%%-*} ;;
+    esac
+    case $genefox_core in
+        ''|*[!0-9.]*|.*|*.|*..*) return 2 ;;
+    esac
+    genefox_major=${genefox_core%%.*}
+    genefox_remainder=${genefox_core#*.}
+    [ "$genefox_remainder" != "$genefox_core" ] || return 2
+    genefox_minor=${genefox_remainder%%.*}
+    genefox_patch=${genefox_remainder#*.}
+    [ "$genefox_patch" != "$genefox_remainder" ] || return 2
+    case $genefox_patch in *.*) return 2 ;; esac
+    for genefox_component in "$genefox_major" "$genefox_minor" "$genefox_patch"; do
+        case $genefox_component in 0?*) return 2 ;; esac
+    done
+    genefox_min_major=${genefox_minimum_version%%.*}
+    genefox_min_remainder=${genefox_minimum_version#*.}
+    genefox_min_minor=${genefox_min_remainder%%.*}
+    genefox_min_patch=${genefox_min_remainder#*.}
+    set -- "$genefox_major" "$genefox_min_major" "$genefox_minor" "$genefox_min_minor" "$genefox_patch" "$genefox_min_patch"
+    while [ $# -gt 0 ]; do
+        [ ${#1} -gt ${#2} ] && return 0
+        [ ${#1} -lt ${#2} ] && return 1
+        [ "$1" -gt "$2" ] && return 0
+        [ "$1" -lt "$2" ] && return 1
+        shift 2
+    done
+    [ "$genefox_prerelease" = false ]
+}
+genefox_version_meets_minimum "$genefox_version"
+genefox_version_status=$?
+if [ "$genefox_version_status" -eq 1 ]; then
+    printf 'genefox: installed CLI %s is older than the plugin minimum %s; ask to run bin/genefox-install explicitly to update it\n' "$genefox_version" "$genefox_minimum_version" >&2
+elif [ "$genefox_version_status" -ne 0 ]; then
+    printf 'genefox: cannot verify installed CLI version %s; plugin needs %s or newer; run bin/genefox-check for diagnostics\n' "$genefox_version" "$genefox_minimum_version" >&2
+fi
+if [ "$genefox_quiet" = false ]; then
+    printf 'genefox: %s (%s)\n' "$genefox_executable" "$genefox_version"
+    if genefox_is_app_helper "$genefox_executable"; then
+        printf 'GeneFox app helper (sandboxed): output in %s; it cannot read the working directory\n' \
+            "$(genefox_app_output_dir)"
+    fi
+    if "$genefox_executable" doctor; then
+        printf '%s\n' 'doctor: healthy'
+        exit 0
+    fi
+    printf '%s\n' 'doctor: unhealthy'
+else
+    if "$genefox_executable" doctor >/dev/null 2>&1; then
+        exit 0
+    fi
+fi
+printf '%s\n' 'genefox doctor failed: check GENEFOX_RESOURCES and GENEFOX_OUTPUT_DIR; run genefox-check for diagnostics or reinstall from https://genefox.app/docs/install/' >&2
+exit 1

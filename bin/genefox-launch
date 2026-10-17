@@ -1,0 +1,23 @@
+#!/bin/sh
+# Parameter expansion keeps lookup working even with an empty PATH.
+case $0 in
+    */*) genefox_script_dir=${0%/*} ;;
+    *) genefox_script_dir=. ;;
+esac
+# shellcheck source-path=SCRIPTDIR
+# shellcheck source=genefox-locate.sh
+. "$genefox_script_dir/genefox-locate.sh"
+if genefox_executable=$(genefox_locate); then
+    # Clients with no plugin data directory (Codex, OpenCode without the variable) get one
+    # stable, user-visible folder; Claude Code sets its own. Not for the app's sandboxed
+    # helper: its default is already the GeneFox group container's Agent Output folder, and a
+    # folder outside that container is one it cannot write (genefox_prepare_environment).
+    if [ -z "${GENEFOX_OUTPUT_DIR:-}" ] && [ -n "${HOME:-}" ] && ! genefox_is_app_helper "$genefox_executable"; then
+        GENEFOX_OUTPUT_DIR="$HOME/GeneFox/agent-output"
+        export GENEFOX_OUTPUT_DIR
+    fi
+    genefox_prepare_environment "$genefox_executable"
+    exec "$genefox_executable" "$@"
+fi
+printf '%s\n' 'genefox not found: ask to run bin/genefox-install from the installed plugin root (bin/genefox-install.cmd on Windows), or set GENEFOX_BIN' >&2
+exit 127

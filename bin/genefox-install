@@ -1,0 +1,39 @@
+#!/bin/sh
+# Explicit install command. Hooks and the MCP launcher never invoke this script.
+# The bundled release verifier checks the pinned signature, archive size and SHA-256.
+case $0 in
+    */*) genefox_script_dir=${0%/*} ;;
+    *) genefox_script_dir=. ;;
+esac
+genefox_install_prefix=${GENEFOX_PREFIX:-${HOME:?HOME is required}/.local}
+# Read only the destination to find its notice; the verifier validates every option.
+genefox_value_option=''
+genefox_help=false
+for genefox_argument in "$@"; do
+    if [ -n "$genefox_value_option" ]; then
+        if [ "$genefox_value_option" = '--prefix' ]; then genefox_install_prefix=$genefox_argument; fi
+        genefox_value_option=''
+    else
+        case $genefox_argument in
+            --prefix|--version|--base|--pubkey-file) genefox_value_option=$genefox_argument ;;
+            --help|-h) genefox_help=true ;;
+            # The account helper is a system service (RNABrowser-rpwx): never from the plugin,
+            # which is a per-user install the user approved for the CLI alone.
+            --helper|--uninstall-helper|--helper-project|--helper-api-key|--helper-dry-run-root)
+                printf '%s\n' "genefox install: the plugin installs the command-line tools for your account only. The account helper is a system service and needs administrator rights: from a terminal, run \`sudo bash install-genefox-cli.sh --helper\` (or --uninstall-helper)." >&2
+                exit 2 ;;
+        esac
+    fi
+done
+if [ "$genefox_help" = true ]; then
+    exec /bin/bash "$genefox_script_dir/../libexec/install-genefox-cli.sh" "$@"
+fi
+/bin/bash "$genefox_script_dir/../libexec/install-genefox-cli.sh" "$@" || exit $?
+genefox_notice="$genefox_install_prefix/share/genefox/GeneFoxCLI-ThirdParty-NOTICE.txt"
+if [ ! -f "$genefox_notice" ]; then
+    printf '%s\n' 'genefox install: installed release is missing its third-party notice' >&2
+    exit 1
+fi
+printf '%s\n' 'GeneFox CLI third-party notice:'
+cat "$genefox_notice" || exit $?
+printf '%s\n' 'Restart or reconnect the GeneFox MCP server in your client, then run bin/genefox-check.'

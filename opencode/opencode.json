@@ -1,0 +1,23 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "skills": {
+    "paths": [
+      "{env:GENEFOX_PLUGIN_ROOT}/skills"
+    ]
+  },
+  "mcp": {
+    "genefox": {
+      "type": "local",
+      "command": [
+        "{env:GENEFOX_PLUGIN_ROOT}/bin/genefox-launch",
+        "mcp",
+        "--no-model-tools"
+      ],
+      "environment": {
+        "GENEFOX_OUTPUT_DIR": "{env:HOME}/GeneFox/agent-output"
+      },
+      "enabled": true,
+      "timeout": 960000
+    }
+  }
+}

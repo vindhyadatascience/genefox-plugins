@@ -1,0 +1,23 @@
+@echo off
+rem Windows twin of genefox-launch: the MCP stdio launcher. Claude Code on Windows resolves
+rem the manifest's bare ${CLAUDE_PLUGIN_ROOT}/bin/genefox-launch to this file (PATHEXT); the
+rem POSIX script beside it serves macOS and Linux. Same search order as genefox-locate.sh,
+rem with Windows' own install location: GENEFOX_BIN, genefox.exe on PATH, then
+rem %LOCALAPPDATA%\Programs\GeneFox\bin\genefox.exe (install-genefox-cli.ps1's default).
+rem stdin and stdout pass straight through to genefox.exe; nothing here writes to stdout.
+setlocal
+rem Clients with no plugin data directory (Codex, OpenCode without the variable) get one
+rem stable, user-visible folder; Claude Code sets its own.
+if not defined GENEFOX_OUTPUT_DIR if defined USERPROFILE set "GENEFOX_OUTPUT_DIR=%USERPROFILE%\GeneFox\agent-output"
+set "genefox_executable="
+if defined GENEFOX_BIN if exist "%GENEFOX_BIN%" if not exist "%GENEFOX_BIN%\*" set "genefox_executable=%GENEFOX_BIN%"
+if not defined genefox_executable for /f "delims=" %%G in ('where genefox.exe 2^>nul') do if not defined genefox_executable set "genefox_executable=%%G"
+if not defined genefox_executable if defined LOCALAPPDATA if exist "%LOCALAPPDATA%\Programs\GeneFox\bin\genefox.exe" set "genefox_executable=%LOCALAPPDATA%\Programs\GeneFox\bin\genefox.exe"
+rem The message is echoed outside any ( ) block: its own parentheses would close one, and cmd
+rem parses a block whole, so the launcher failed on every run, found or not (RNABrowser-b78.14).
+if defined genefox_executable goto run
+>&2 echo genefox not found: ask to run bin/genefox-install from the installed plugin root (bin/genefox-install.cmd on Windows), or set GENEFOX_BIN
+exit /b 127
+:run
+"%genefox_executable%" %*
+exit /b %ERRORLEVEL%

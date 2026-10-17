@@ -1,0 +1,16 @@
+{
+  "name": "genefox",
+  "owner": {
+    "name": "Vindhya Data Science"
+  },
+  "metadata": {
+    "description": "GeneFox cancer-genomics tools and workflow skills."
+  },
+  "plugins": [
+    {
+      "name": "genefox",
+      "source": "./",
+      "description": "GeneFox's cancer-genomics analyses as MCP tools, with figures"
+    }
+  ]
+}

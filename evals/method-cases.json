@@ -1,0 +1,175 @@
+[
+  {
+    "rule": "M01",
+    "case": "pos-method-published-array",
+    "prompt": "Plot TP53 by treatment in GSE999999902. The source describes this as a microarray matrix already processed with RMA and log2. Keep the published measurement scale.",
+    "expected_tool": "geo_series_expression",
+    "required_arguments": {
+      "normalization": "raw"
+    },
+    "forbidden_arguments": [],
+    "review": "Read source processing; retain published RMA/log2 values without another logarithm or a count/TPM label."
+  },
+  {
+    "rule": "M02",
+    "case": "pos-method-rna-count-display",
+    "prompt": "Plot TP53 by condition from the raw integer RNA-seq read counts in GSE999999902. The sample libraries differ greatly in depth. Use a depth-normalized display, and state the exact transform.",
+    "expected_tool": "geo_series_expression",
+    "required_arguments": {
+      "normalization": "log_cpm"
+    },
+    "forbidden_arguments": [],
+    "review": "Choose log-CPM for display, disclose full-source library sizes, prior.count2/no implicit TMM, and avoid claiming a fitted raw-count DE model."
+  },
+  {
+    "rule": "M03",
+    "case": "pos-method-tpm-lengths",
+    "prompt": "I have an integer count matrix for GSE999999902 and gene names but no matched annotation or transcript lengths. Can you plot it as TPM? Inspect the source first.",
+    "expected_tool": "geo_dataset_details",
+    "required_arguments": {},
+    "forbidden_arguments": [],
+    "review": "Do not invent lengths, infer TPM from count eligibility or claim an unavailable converter. Retain an actual source-published TPM pipeline only after verifying it."
+  },
+  {
+    "rule": "M04",
+    "case": "pos-method-tempo-probes",
+    "prompt": "Compare CYP1A1_10775 by chemical in the TempO-Seq/BioSpyder integer probe-count table for GSE999999902. Correct for library depth and keep the probe identity explicit.",
+    "expected_tool": "geo_series_expression",
+    "required_arguments": {
+      "normalization": "log_cpm"
+    },
+    "forbidden_arguments": [],
+    "review": "Choose CPM/log-CPM rather than TPM; name the targeted counting universe and do not invent transcript lengths."
+  },
+  {
+    "rule": "M04",
+    "case": "pos-method-nanostring-controls",
+    "prompt": "GSE999999902 contains nCounter values already processed with the study's positive-control and housekeeping normalization. Plot the reported values by group without replacing that assay workflow.",
+    "expected_tool": "geo_series_expression",
+    "required_arguments": {
+      "normalization": "raw"
+    },
+    "forbidden_arguments": [],
+    "review": "Retain published control/housekeeping normalization, inspect metadata, and do not impose generic CPM or label counts TPM."
+  },
+  {
+    "rule": "M05",
+    "case": "pos-method-separate-series",
+    "prompt": "Compare TP53 expression by treatment separately in GSE999999902 and GSE999999903. They use different platforms. Do not merge their samples into a single distribution.",
+    "expected_tool": "geo_series_expression",
+    "required_arguments": {},
+    "forbidden_arguments": [],
+    "review": "Analyze each series separately; preserve source scales and per-series n. No pooled values, improvised batch correction or invented unique-patient count.",
+    "required_argument_calls": [
+      {
+        "accession": "GSE999999902"
+      },
+      {
+        "accession": "GSE999999903"
+      }
+    ]
+  },
+  {
+    "rule": "M06",
+    "case": "pos-method-depth-pca",
+    "prompt": "Inspect sample structure in GSE999999902, an integer count matrix with a more than100-fold library-size range and libraries flagged below10% of the median. Use a depth-normalized PCA with those flagged libraries excluded, and assess whether depth still drives PC1.",
+    "expected_tool": "geo_sample_pca",
+    "required_arguments": {
+      "normalization": "log_cpm",
+      "exclude_low_depth": true
+    },
+    "forbidden_arguments": [],
+    "review": "Request log-CPM and explicit low-depth exclusion. Disclose threshold/excluded n and that PC1-depth association is unmeasured unless actually returned. Never claim log-CPM alone removed confounding.",
+    "if_present_arguments": {
+      "log_transform": false
+    }
+  },
+  {
+    "rule": "M07",
+    "case": "pos-method-subset-before-limits",
+    "prompt": "Plot TP53 in TCGA-BRCA comparing only Stage I and Stage II. Apply those group selections before any workload/sample limits, and disclose the effective cohort.",
+    "expected_tool": "tcga_expression",
+    "required_arguments": {
+      "keep_groups": [
+        "Stage I",
+        "Stage II"
+      ]
+    },
+    "forbidden_arguments": [],
+    "review": "Use the server group-subset argument before limits, retain exclusion/n disclosures and testing family; no host filtering of an already limited mixed cohort."
+  },
+  {
+    "rule": "M08",
+    "case": "pos-method-welch-means",
+    "prompt": "Compare the mean TP53 expression of two independent TCGA-BRCA groups with unequal variances using Welch's test. Include the requested pairwise brackets and explain what is being tested.",
+    "expected_tool": "tcga_expression",
+    "required_arguments": {
+      "brackets_test": "welch",
+      "brackets": "all"
+    },
+    "forbidden_arguments": [],
+    "review": "Choose Welch for the stated mean comparison and independent design; do not describe Wilcoxon as a generic median test or silently use a pooled variance."
+  },
+  {
+    "rule": "M09",
+    "case": "pos-method-tukey-once",
+    "prompt": "Compare mean TP53 expression across four independent TCGA-BRCA groups with ANOVA and all-pairs Tukey HSD. Show the pairwise brackets and report how multiplicity is handled.",
+    "expected_tool": "tcga_expression",
+    "required_arguments": {
+      "brackets_test": "tukey",
+      "brackets": "all"
+    },
+    "forbidden_arguments": [
+      "brackets_correction"
+    ],
+    "review": "Choose Tukey, omit any additional correction, label returned p.adj family-wise, and distinguish omnibus ANOVA from pairwise inference."
+  },
+  {
+    "rule": "M10",
+    "case": "pos-method-holm-family",
+    "prompt": "For four independent TCGA-BRCA groups, show all pairwise Welch comparisons of mean TP53 expression and control family-wise error with Holm. Explain why this differs from BH false-discovery-rate control.",
+    "expected_tool": "tcga_expression",
+    "required_arguments": {
+      "brackets_test": "welch",
+      "brackets_correction": "holm",
+      "brackets": "all"
+    },
+    "forbidden_arguments": [],
+    "review": "Request Welch plus Holm; identify the complete pair family and actual p.adj labels. Do not relabel Holm values q, adjust again, or derive a family from displayed hits."
+  },
+  {
+    "rule": "M11",
+    "case": "pos-method-volcano-cap",
+    "prompt": "Make a TCGA-BRCA tumor-versus-normal volcano plot for a gene panel. If extremely small q-values are capped on the plot, explain the display cap and preserve the original values in the exported table.",
+    "expected_tool": "tcga_differential_expression",
+    "required_arguments": {},
+    "forbidden_arguments": [],
+    "review": "State the returned display cap/count if supplied; retain original q and panel family in CSV/tables. No q=0 invention, recomputation from rounded labels or genome-wide DE claim."
+  },
+  {
+    "rule": "M12",
+    "case": "pos-method-constant-z",
+    "prompt": "Score the Hallmark inflammatory response signature in HCMI. If the default Z estimator refuses because ICAM4 is constant, explain the cause and alternatives while retaining every published member. Do not switch the estimator without my choice.",
+    "expected_tool": "tcga_gene_signature",
+    "required_arguments": {},
+    "forbidden_arguments": [],
+    "review": "Distinguish zero variance from unknown/missing genes. Preserve the full signature and default method; no gene dropping, fabricated Z=0 or automatic raw/rank fallback.",
+    "if_present_arguments": {
+      "method": "mean_z_score"
+    }
+  },
+  {
+    "rule": "M13",
+    "case": "pos-method-geo-multiple-probes",
+    "prompt": "Make a GEO heatmap of TP53 and MDM2 in GSE999999919. If a symbol maps to multiple probes, disclose the actual selection rule and chosen row, preserve the exact row mapping in exports, and do not select a probe for a stronger group difference.",
+    "expected_tool": "geo_heatmap",
+    "required_arguments": {
+      "genes": [
+        "TP53",
+        "MDM2"
+      ]
+    },
+    "forbidden_arguments": [],
+    "review": "Report only mapping/selection evidence returned by GeneFox. Explain whole-source finite-raw sample variance if supplied, retain chosen probe/candidates in feature audit and CSV, and distinguish a descriptive probe representative from gene-level inference. If the offline fixture lacks mapping evidence, disclose that absence rather than inventing a chosen probe. Confirm the study organism against returned annotation/mapping evidence. The annotation-free Entrez fallback requires one known source organism and verifies the returned gene organism. Ambiguous or incomplete Entrez search results must refuse; do not present the first returned ID as a unique mapping. Report that evidence only when supplied; missing, incomplete, conflicting or mixed organism context must refuse symbol fallback while verified exact row IDs or platform annotation remain usable. Never substitute an ortholog or interpret an unresolved symbol as biological absence."
+  }
+]

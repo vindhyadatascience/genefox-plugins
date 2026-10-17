@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "genefox": {
+      "command": "${CLAUDE_PLUGIN_ROOT}/bin/genefox-launch",
+      "args": [
+        "mcp",
+        "--no-model-tools"
+      ],
+      "env": {
+        "GENEFOX_OUTPUT_DIR": "${CLAUDE_PLUGIN_DATA}/output"
+      },
+      "timeout": 960000
+    }
+  }
+}

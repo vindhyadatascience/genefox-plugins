@@ -1,0 +1,20 @@
+{
+  "name": "genefox",
+  "version": "0.1.0",
+  "description": "GeneFox's cancer-genomics analyses — TCGA/GDC, GEO, GTEx, CCLE, Treehouse, Expression Atlas, cBioPortal — as MCP tools, with figures",
+  "author": {
+    "name": "Vindhya Data Science",
+    "url": "https://genefox.app"
+  },
+  "homepage": "https://genefox.app/docs/",
+  "license": "Apache-2.0",
+  "skills": "./skills/",
+  "mcpServers": "./.codex-mcp.json",
+  "interface": {
+    "displayName": "GeneFox",
+    "shortDescription": "Cancer-genomics analyses, figures and exports",
+    "developerName": "Vindhya Data Science",
+    "category": "Productivity",
+    "websiteURL": "https://genefox.app"
+  }
+}

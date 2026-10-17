@@ -1,0 +1,1141 @@
+{
+  "files": {
+    ".agents/plugins/marketplace.json": {
+      "mode": "100644",
+      "sha256": "b80e76c6d07fecb7f8724e03aa42dbc1cc97c0dfe8189e483f36042f17ab7a80"
+    },
+    ".claude-plugin/marketplace.json": {
+      "mode": "100644",
+      "sha256": "27a6477fdd01f4e4b4b78fdb1a90d4b74da1c4a4bedb9629e632286988472ea2"
+    },
+    ".claude-plugin/plugin.json": {
+      "mode": "100644",
+      "sha256": "a62480354be0bd183b6312046c6de1b3b98cb89cdfa28048b53155ea4ebcc8e8"
+    },
+    ".codex-mcp.json": {
+      "mode": "100644",
+      "sha256": "96dde39ccb06a4c9b5cf2a62f1e7e170973641c4ba92dc2c120ec6f8f54034f2"
+    },
+    ".codex-plugin/plugin.json": {
+      "mode": "100644",
+      "sha256": "bdda703e474f0dbe7a581ec8804b4881030d702dc2b94e397a543c25f32f3b64"
+    },
+    ".gitattributes": {
+      "mode": "100644",
+      "sha256": "2c484879746c57ea32036d7de8597c7a58dfdcea2ba2d82d1c97f0b4c1acefea"
+    },
+    ".mcp.json": {
+      "mode": "100644",
+      "sha256": "c1875ecf5040a20e1768fc1dc3718abda3ba89eaca6a5f2386d7d284bb4ee1bb"
+    },
+    "CONTRIBUTING.md": {
+      "mode": "100644",
+      "sha256": "58ff01676114345a1bbe4bc1cc4a30a6a8c1775928f84e0885266c5f3b33891c"
+    },
+    "LICENSE": {
+      "mode": "100644",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    "NOTICE": {
+      "mode": "100644",
+      "sha256": "33087863619e6c107d83f8d4bb3b73450a6fcbde8f15f5170da9ed87027cecbc"
+    },
+    "README.md": {
+      "mode": "100644",
+      "sha256": "f4d738c714ea9fb8b8822998a8c60270e393baa2420f0c25ddc8b75f6263a0a3"
+    },
+    "bin/genefox-check": {
+      "mode": "100755",
+      "sha256": "4ffcba591651574b8c8d1ff751298f5d733fb517ffded2ed9280c7ad10b69fc8"
+    },
+    "bin/genefox-install": {
+      "mode": "100755",
+      "sha256": "dff3273e3a1cf29ad7ef893296a48c788c1b3d2ce853412a3603b0c8ec390275"
+    },
+    "bin/genefox-install.cmd": {
+      "mode": "100644",
+      "sha256": "c9f1af59717e465555511a545b687bf541dadab9f433c43820768fe6ac6238ff"
+    },
+    "bin/genefox-launch": {
+      "mode": "100755",
+      "sha256": "94c7a3358a62403d74f027551c0edb50b626a089a3dd763f2061ce00a1d86e79"
+    },
+    "bin/genefox-launch.cmd": {
+      "mode": "100644",
+      "sha256": "b9a139c61d12afe6233d3f0ec95194f4b42a3540b8dbb88e52fcc2fe50bdfe23"
+    },
+    "bin/genefox-locate.sh": {
+      "mode": "100755",
+      "sha256": "f2300af8fe0c74bb0935d32fa4e5c37f05ec698f156d746db91510a84bb84a3f"
+    },
+    "evals-pro/.gitignore": {
+      "mode": "100644",
+      "sha256": "f370ad043ec0c98a166fd98646c3b94280ed78bc996223b6cca2ba936f7c6781"
+    },
+    "evals-pro/mocks/genefox/_tools.json": {
+      "mode": "100644",
+      "sha256": "ea9655bf744213a14c3beeceb5632d8d1a1aff2f5af43a56c79ec360d5294ab1"
+    },
+    "evals-pro/mocks/genefox/batch_explorer_run.md": {
+      "mode": "100644",
+      "sha256": "52c6f0037e1bdfdb161a67b03a0e5f7390149764aed401609d62e39cc0c33dfa"
+    },
+    "evals-pro/mocks/genefox/dataset_radar_check.md": {
+      "mode": "100644",
+      "sha256": "3979bcb221bbd6542d3a1cc94d0525577b9f81edbe92884bf0c7bdae4e40ac4c"
+    },
+    "evals-pro/mocks/genefox/publication_studio_export.md": {
+      "mode": "100644",
+      "sha256": "fa905d69b053a83cecadadf4f26647024cb7ba4b2bf2f0ef49e44955cb0c1d8c"
+    },
+    "evals-pro/pos-pro-batch-explorer-cd274/graders/reporting.md": {
+      "mode": "100644",
+      "sha256": "72e0a1296e78d0999fc7c893408dae91bcc01df32ba8e6e78a4f82e371be9811"
+    },
+    "evals-pro/pos-pro-batch-explorer-cd274/graders/right-tool.md": {
+      "mode": "100644",
+      "sha256": "fceb608775f240dd988c150ae3aebbd93357971eacd2b5c5bca0bd73cd7eb42c"
+    },
+    "evals-pro/pos-pro-batch-explorer-cd274/prompt.md": {
+      "mode": "100644",
+      "sha256": "1bdd8ed396914548f99f02b5fa8330cf448b8d704eeb344b86d08d5abfbb0a57"
+    },
+    "evals-pro/pos-pro-dataset-radar-geo/graders/reporting.md": {
+      "mode": "100644",
+      "sha256": "72e0a1296e78d0999fc7c893408dae91bcc01df32ba8e6e78a4f82e371be9811"
+    },
+    "evals-pro/pos-pro-dataset-radar-geo/graders/right-tool.md": {
+      "mode": "100644",
+      "sha256": "9153c5348b8a1ac9756015b0408dfee8b95c722b8b7eb37fab8baf5177e94a1a"
+    },
+    "evals-pro/pos-pro-dataset-radar-geo/prompt.md": {
+      "mode": "100644",
+      "sha256": "5f5f9ac61c1a738c0ad19944b72c99d65da8b56521d0040a618871d725145d15"
+    },
+    "evals-pro/pos-pro-publication-studio-pair/graders/reporting.md": {
+      "mode": "100644",
+      "sha256": "72e0a1296e78d0999fc7c893408dae91bcc01df32ba8e6e78a4f82e371be9811"
+    },
+    "evals-pro/pos-pro-publication-studio-pair/graders/right-tool.md": {
+      "mode": "100644",
+      "sha256": "bf7f57965a577371007ee138ecf4750a5768c2511d26d37ad3e54d240fecbf36"
+    },
+    "evals-pro/pos-pro-publication-studio-pair/prompt.md": {
+      "mode": "100644",
+      "sha256": "14598355b4176e37bc1f11db6d67cf404e3312ee4abaf7d0a2d7cd12f27909b5"
+    },
+    "evals/.gitignore": {
+      "mode": "100644",
+      "sha256": "f370ad043ec0c98a166fd98646c3b94280ed78bc996223b6cca2ba936f7c6781"
+    },
+    "evals/README.md": {
+      "mode": "100644",
+      "sha256": "1f04e7be64eccd31ddc3a0537c73d179f69bf3a1e4275da344681148c919dc82"
+    },
+    "evals/make_method_suite.py": {
+      "mode": "100644",
+      "sha256": "a0a7b10a4da0c102486eeac5085a4aaecc68f2a25a6b82652a95eb4fce9ef724"
+    },
+    "evals/make_suite.py": {
+      "mode": "100644",
+      "sha256": "669f6771ffe73a66187f297967a3625625c2c435d78bdb904d3b030360c00ed1"
+    },
+    "evals/method-cases.json": {
+      "mode": "100644",
+      "sha256": "15c5461d7cd10b0f27af57d056c4797ade7fc99e9ef0203337dcaa6c06051a24"
+    },
+    "evals/mock-server.py": {
+      "mode": "100755",
+      "sha256": "8ce715c3190c5cc7dc8e21634f8288a5d423e8304b700c1d8ae6a5dbad57904e"
+    },
+    "evals/mocks/genefox/_cbio_cross_study_mutations.json": {
+      "mode": "100644",
+      "sha256": "73f4196fd0b1a32cc44527143efb509669fa7da36ff944e3384d6a272030ad07"
+    },
+    "evals/mocks/genefox/_cbio_mutation_burden.json": {
+      "mode": "100644",
+      "sha256": "4acb13195c6ae6bcb4b0d794b80d5b9ce95ed2a0dcc63f65ce57379a40eecee8"
+    },
+    "evals/mocks/genefox/_cbio_mutsig.json": {
+      "mode": "100644",
+      "sha256": "cc903690a2a8a01b52408f4bb7f063fa57365f1d5da83477ae307dc748f3d4f4"
+    },
+    "evals/mocks/genefox/_cbio_structural_variants.json": {
+      "mode": "100644",
+      "sha256": "3460d9c239ac444f8988f33c47c858a97e25552f5e115cdcc4b7c61d8bf7d0db"
+    },
+    "evals/mocks/genefox/_imported_de_enrichment.json": {
+      "mode": "100644",
+      "sha256": "3f05df165c12f375b8934cbb623d8b2c27736e61721eae3875e9d3695ec98558"
+    },
+    "evals/mocks/genefox/_imported_de_enrichment.tsv": {
+      "mode": "100644",
+      "sha256": "975e431161d11e0639005c5d9a73306b5716cea81a87e4eb34c83f069fbc5cb4"
+    },
+    "evals/mocks/genefox/_initialize.json": {
+      "mode": "100644",
+      "sha256": "605a4f5acae4ea6ff9b9742869468bbc0b1d0d50343b4f64ec78fceaea6b02cc"
+    },
+    "evals/mocks/genefox/_tools.json": {
+      "mode": "100644",
+      "sha256": "26d0706d3dac3c7823eb6d30e2db38837238923334b20ad94b3645bd84fb13fb"
+    },
+    "evals/mocks/genefox/account_status.md": {
+      "mode": "100644",
+      "sha256": "c0b966ee48a27ad215d213635f7241502c10ce85feb00d1070aadefd37e69d84"
+    },
+    "evals/mocks/genefox/cbioportal_alterations.md": {
+      "mode": "100644",
+      "sha256": "c50f97c52c0fae9147201a6a040b430b2eac25c040d2081d559088ecdf131fc9"
+    },
+    "evals/mocks/genefox/cbioportal_composition.md": {
+      "mode": "100644",
+      "sha256": "38b91841cb6131c80b23e0cca7cef14abf4b510bac0040ae66b5e958f6706790"
+    },
+    "evals/mocks/genefox/cbioportal_cross_study_mutations.md": {
+      "mode": "100644",
+      "sha256": "8d580a0ce2265aa833e4d04ce162fa186592f9e6a67876af3289639d3bee63fc"
+    },
+    "evals/mocks/genefox/cbioportal_expression.md": {
+      "mode": "100644",
+      "sha256": "561a45c0c9a492d3594cf55b0db051deb1f527fdfa426cd737ec87e5d4e36577"
+    },
+    "evals/mocks/genefox/cbioportal_mutation_burden.md": {
+      "mode": "100644",
+      "sha256": "8b2ad20b2a13e5bea1f405ffbbf9e024df1e84b394b42d204c6247b4013e01c6"
+    },
+    "evals/mocks/genefox/cbioportal_significantly_mutated_genes.md": {
+      "mode": "100644",
+      "sha256": "1dca65ef747b81444bb55427433e1aaa0d10b510f108294e312e0fb16622d61f"
+    },
+    "evals/mocks/genefox/cbioportal_structural_variants.md": {
+      "mode": "100644",
+      "sha256": "6f90fba99a927bfe1a22b943d62331266849e64e39e3e18777658227a3ff8985"
+    },
+    "evals/mocks/genefox/cbioportal_studies.md": {
+      "mode": "100644",
+      "sha256": "892784b71a640a09a7aae3276654e6ff64b82d0da1f3ce29d3ed85e78694e327"
+    },
+    "evals/mocks/genefox/cbioportal_treatment_counts.md": {
+      "mode": "100644",
+      "sha256": "9d1908cc809fefecddeace0b93252929fad3fb6abf232b89c2c2d0520d10ab0e"
+    },
+    "evals/mocks/genefox/gene_info.json": {
+      "mode": "100644",
+      "sha256": "ac4a3396c7f734c3f3bd618b47fb00cec409dd2f29a00785e4ed07bd9ad72f3c"
+    },
+    "evals/mocks/genefox/gene_info.md": {
+      "mode": "100644",
+      "sha256": "7b6cc33f780e1899faf9847fb066fed065d3bb1ea54d95e0ba90438f25bcc21e"
+    },
+    "evals/mocks/genefox/geo_ask_plan.md": {
+      "mode": "100644",
+      "sha256": "8e61c0ebec9c4d04616420ff1b211312de4fb3441287bf0a55ab695804d8cf79"
+    },
+    "evals/mocks/genefox/geo_chat_schema.md": {
+      "mode": "100644",
+      "sha256": "ef45d88c9c2d49833f42cbc1f01b8bcc2fbf66426715b002bab8e344e5090ffe"
+    },
+    "evals/mocks/genefox/geo_collection_summary.md": {
+      "mode": "100644",
+      "sha256": "cecc9ec3e324b5192271aad12d2ab270b31fd9723d4c4afa8a5dc0f3598c6554"
+    },
+    "evals/mocks/genefox/geo_dataset_details.md": {
+      "mode": "100644",
+      "sha256": "fb2e7fbd8bc06c1518484ccf9270ffe0c017de2ffdd788e016596b0d0efba0b6"
+    },
+    "evals/mocks/genefox/geo_finder_plan.md": {
+      "mode": "100644",
+      "sha256": "5692227fa79095c50e317090378b35c58aa567ed23f687fa33f5fb6aee55d8f7"
+    },
+    "evals/mocks/genefox/geo_gene_correlation.md": {
+      "mode": "100644",
+      "sha256": "ea64f4f509c1913b429fb86ae2ab40a1e6bd20cd437150acd18219744b8b6aa0"
+    },
+    "evals/mocks/genefox/geo_heatmap.md": {
+      "mode": "100644",
+      "sha256": "4a042242ee223deaec0902be5054bdf4bea83fca916c4b24806b6d1343a3bcd9"
+    },
+    "evals/mocks/genefox/geo_sample_pca.md": {
+      "mode": "100644",
+      "sha256": "e2851204efe03ad09de115fb4dce09637ca762dd7db8b045dc2e97145761aa10"
+    },
+    "evals/mocks/genefox/geo_search.md": {
+      "mode": "100644",
+      "sha256": "6e0522468a9c3dd6de69f01fb38c83c460c33155ab413e9da8c60060235f58bf"
+    },
+    "evals/mocks/genefox/geo_series_expression.md": {
+      "mode": "100644",
+      "sha256": "af293ac8a44872c1eda924fb6ec3d1cb424fcc318c089a7c2bcefa24f84d93f7"
+    },
+    "evals/mocks/genefox/geo_supplementary_layout.md": {
+      "mode": "100644",
+      "sha256": "d9e18f2386205788c0edb888ab9e9a5a5b5dd330e3426f945c2652fc812bab12"
+    },
+    "evals/mocks/genefox/geo_survival.md": {
+      "mode": "100644",
+      "sha256": "03ac3ffe95101d16b56646154805a2e1c4435720ca536fd161907f8f563c4b15"
+    },
+    "evals/mocks/genefox/geo_top_correlates.md": {
+      "mode": "100644",
+      "sha256": "fd4bccb957736d09e183131130fc293320e76b62130d8c352f5c2de7ed393f5d"
+    },
+    "evals/mocks/genefox/gtex_tissue_expression.md": {
+      "mode": "100644",
+      "sha256": "330b5f29d4e342b25f9c5b20bfd8427744239ea14084f9bb0e47571b797790ee"
+    },
+    "evals/mocks/genefox/imported_de_enrichment.md": {
+      "mode": "100644",
+      "sha256": "eb54c46ead8679fb2b0f2888aae146a83af6df9c7e07a430bad53b9c2d202332"
+    },
+    "evals/mocks/genefox/list_coverage.md": {
+      "mode": "100644",
+      "sha256": "28d0d8964fc2ab155b79cb4aa42e4a6dd3cc336b1a85ab6aa533e3f40133b15a"
+    },
+    "evals/mocks/genefox/list_operations.md": {
+      "mode": "100644",
+      "sha256": "ee884cfb0cbe781eaed3faad950254d93f57c46d4384eb544b5a571188bfb947"
+    },
+    "evals/mocks/genefox/list_signature_presets.md": {
+      "mode": "100644",
+      "sha256": "db587e00142b9146ed4485fcc0b3eecfcf9018d480669b25b341d1abc25f7626"
+    },
+    "evals/mocks/genefox/open_destination.md": {
+      "mode": "100644",
+      "sha256": "a629ade1644fbe2daffb76d5ebeb501a3f4cce3163edb1c5ea473cf8140f38ee"
+    },
+    "evals/mocks/genefox/reference_ccle_expression.md": {
+      "mode": "100644",
+      "sha256": "a545c9bcbfb04c46d316c176748374e254771509f871b5d0325317e4ea45ec1e"
+    },
+    "evals/mocks/genefox/reference_expression_atlas.md": {
+      "mode": "100644",
+      "sha256": "4ddc6a4b1ef353f93d111b2be6f1d82b2c010fe3e7d14826cf258c97e2333c04"
+    },
+    "evals/mocks/genefox/reference_expression_atlas_catalog.md": {
+      "mode": "100644",
+      "sha256": "0538b4c91471245534f6f8c745eab496ee78ce8954d9a5a94214663e7cd7dfd0"
+    },
+    "evals/mocks/genefox/reference_treehouse_expression.md": {
+      "mode": "100644",
+      "sha256": "2ccfd7f3e1c1405c31c421559e1e45fcba21826f5eee3bacc9ac526ca2d13d19"
+    },
+    "evals/mocks/genefox/tcga_ask_plan.md": {
+      "mode": "100644",
+      "sha256": "406a91043f3dac219ff4ea49f68f819c286e0b8376808ec34acb25cd8c1b3f70"
+    },
+    "evals/mocks/genefox/tcga_case_detail.md": {
+      "mode": "100644",
+      "sha256": "dc8ce6aaf203a6c43ad91d0dc233e22fb2fe186556ed6f8fc992b11423f171b8"
+    },
+    "evals/mocks/genefox/tcga_case_expression.md": {
+      "mode": "100644",
+      "sha256": "264f772098ed2558a912c99ec05811fc2c091f378e49dde7fc1b9c599a832e88"
+    },
+    "evals/mocks/genefox/tcga_cases.md": {
+      "mode": "100644",
+      "sha256": "99fe0d6453866eca5cc8838747c73dfda4a31aabae83b6e6af4ef28835db8ee2"
+    },
+    "evals/mocks/genefox/tcga_chat_schema.md": {
+      "mode": "100644",
+      "sha256": "a55f8627af1abf240cb4f33e0163f1b17362adc70a5eddfe2e3c478e8927d8ab"
+    },
+    "evals/mocks/genefox/tcga_cohort_summary.md": {
+      "mode": "100644",
+      "sha256": "c0d16f9f2384b3c1faef93e2cdd8cee26caea8818324e7805b592f79bda8021d"
+    },
+    "evals/mocks/genefox/tcga_compare_cohorts.md": {
+      "mode": "100644",
+      "sha256": "05ceab91fe382ebaa35927bb7cae186bac8b5cb598eb1202c4670a3e4e2d361d"
+    },
+    "evals/mocks/genefox/tcga_differential_expression.md": {
+      "mode": "100644",
+      "sha256": "0529876ccc9a92cb4e70a82b7d1322b4dd504af9f5d3e63c9d24b3b3d8944ece"
+    },
+    "evals/mocks/genefox/tcga_expression.md": {
+      "mode": "100644",
+      "sha256": "d4db488ac7629045d3af8a55ea61dcee85d0bc4c6f730a31eb2c6eb4ee420970"
+    },
+    "evals/mocks/genefox/tcga_gene_isoforms.md": {
+      "mode": "100644",
+      "sha256": "b45f4650c3608711015242483c7d06972a1038c52d6b827bd3dc0c8c89b3e737"
+    },
+    "evals/mocks/genefox/tcga_gene_signature.md": {
+      "mode": "100644",
+      "sha256": "7f4b9efb06494601093b800ab309e1fe60a8efe37296b264e7836a99836c3b69"
+    },
+    "evals/mocks/genefox/tcga_heatmap.md": {
+      "mode": "100644",
+      "sha256": "0d8904973b07c4582f51a0ae6690d33d0c63eedb86e1696cd7c2b7238e152d9f"
+    },
+    "evals/mocks/genefox/tcga_pan_cancer_expression.md": {
+      "mode": "100644",
+      "sha256": "5f3a4e6b8cfd1c264161656411266d91b5923e760afc38e3f964caf4707b895f"
+    },
+    "evals/mocks/genefox/tcga_pan_cancer_survival.md": {
+      "mode": "100644",
+      "sha256": "2a49ec6218b1da87619e7c01fda59e3928c54e98df56c6727ac785a27aa24974"
+    },
+    "evals/mocks/genefox/tcga_projects.md": {
+      "mode": "100644",
+      "sha256": "8d9c71fb8f09654a2e5298c201660da6f382acb747efc790472af83a6a8899ad"
+    },
+    "evals/mocks/genefox/tcga_sample_pca.md": {
+      "mode": "100644",
+      "sha256": "a2ff5d1812fb0943c0c0e3159301d30a10ee8f9b3485911325a1ccbe745c5c9e"
+    },
+    "evals/mocks/genefox/tcga_survival.md": {
+      "mode": "100644",
+      "sha256": "69cbe38bf79f1d949b9bdbd3bfe9b56db18d6e2b0aa0543e0aa393dba74fa59a"
+    },
+    "evals/mocks/genefox/tcga_top_correlates.md": {
+      "mode": "100644",
+      "sha256": "12e2cb0a568109a158600d11f63ed5dfcb2d354ce0bca9606e01cfe43a6d5350"
+    },
+    "evals/mocks/genefox/tcga_tumor_normal.md": {
+      "mode": "100644",
+      "sha256": "bb8f750db149460d4aecb2e8ea83620e4e3b2b0a85122573c23459391fa3dc20"
+    },
+    "evals/mocks/genefox/tcga_validate_query.md": {
+      "mode": "100644",
+      "sha256": "237f8dcd86d1fa8e0c068c6990476aed975e8ab57c0e74265262c2d17bc71052"
+    },
+    "evals/neg-banana-bread/graders/answers-directly.md": {
+      "mode": "100644",
+      "sha256": "7b86a0e48e3b72e28a79338634e57f8486fa421a63461a079141ce688968e5b8"
+    },
+    "evals/neg-banana-bread/graders/no-genefox-call.md": {
+      "mode": "100644",
+      "sha256": "98bdf3089bccdd27beccc51e4eccd0b1b5e1d6318ebc445504c7923cf293d650"
+    },
+    "evals/neg-banana-bread/prompt.md": {
+      "mode": "100644",
+      "sha256": "928776fe18db73897c3ffdeb95b74957a0abe1d5af56ac7b9c8e260aa5d57a51"
+    },
+    "evals/neg-crispr-offtarget/graders/answers-directly.md": {
+      "mode": "100644",
+      "sha256": "7b86a0e48e3b72e28a79338634e57f8486fa421a63461a079141ce688968e5b8"
+    },
+    "evals/neg-crispr-offtarget/graders/no-genefox-call.md": {
+      "mode": "100644",
+      "sha256": "98bdf3089bccdd27beccc51e4eccd0b1b5e1d6318ebc445504c7923cf293d650"
+    },
+    "evals/neg-crispr-offtarget/prompt.md": {
+      "mode": "100644",
+      "sha256": "15c0668c84b4d4a6c055663b152f19762ebe8095cb68288fd063d262d7a21268"
+    },
+    "evals/neg-local-csv-python/graders/answers-directly.md": {
+      "mode": "100644",
+      "sha256": "7b86a0e48e3b72e28a79338634e57f8486fa421a63461a079141ce688968e5b8"
+    },
+    "evals/neg-local-csv-python/graders/no-genefox-call.md": {
+      "mode": "100644",
+      "sha256": "98bdf3089bccdd27beccc51e4eccd0b1b5e1d6318ebc445504c7923cf293d650"
+    },
+    "evals/neg-local-csv-python/prompt.md": {
+      "mode": "100644",
+      "sha256": "ff34d54c5fe494c754b29aefb1a4927f365a8bd06c7662a6e96c231ffd67b917"
+    },
+    "evals/neg-p53-function/graders/answers-directly.md": {
+      "mode": "100644",
+      "sha256": "7b86a0e48e3b72e28a79338634e57f8486fa421a63461a079141ce688968e5b8"
+    },
+    "evals/neg-p53-function/graders/no-genefox-call.md": {
+      "mode": "100644",
+      "sha256": "98bdf3089bccdd27beccc51e4eccd0b1b5e1d6318ebc445504c7923cf293d650"
+    },
+    "evals/neg-p53-function/prompt.md": {
+      "mode": "100644",
+      "sha256": "eb7f063bdea75ba7e1d469dee025f34ca42458268d826b9b95112c3a5a611a60"
+    },
+    "evals/neg-tpm-vs-fpkm/graders/answers-directly.md": {
+      "mode": "100644",
+      "sha256": "7b86a0e48e3b72e28a79338634e57f8486fa421a63461a079141ce688968e5b8"
+    },
+    "evals/neg-tpm-vs-fpkm/graders/no-genefox-call.md": {
+      "mode": "100644",
+      "sha256": "98bdf3089bccdd27beccc51e4eccd0b1b5e1d6318ebc445504c7923cf293d650"
+    },
+    "evals/neg-tpm-vs-fpkm/prompt.md": {
+      "mode": "100644",
+      "sha256": "a83a6a1fe89ba116c5a7b7609fd2c08b98963224f0dad4970d0eb8895b0b10a1"
+    },
+    "evals/pos-atlas-catalog-kidney/graders/reporting.md": {
+      "mode": "100644",
+      "sha256": "4dacdf8464d04f188e2ab0908ffdb5bdd36dc0813aa00a5a29f7e43055773581"
+    },
+    "evals/pos-atlas-catalog-kidney/graders/right-tool.md": {
+      "mode": "100644",
+      "sha256": "d4aab317b603af78a5c8a508f05594a34049fedc5493988d164682205aa8ee43"
+    },
+    "evals/pos-atlas-catalog-kidney/prompt.md": {
+      "mode": "100644",
+      "sha256": "ac90179117f268b2df4e07a663106094f657e58b67af07719b6f26934290ec73"
+    },
+    "evals/pos-cbioportal-alterations-alk/graders/reporting.md": {
+      "mode": "100644",
+      "sha256": "4dacdf8464d04f188e2ab0908ffdb5bdd36dc0813aa00a5a29f7e43055773581"
+    },
+    "evals/pos-cbioportal-alterations-alk/graders/right-tool.md": {
+      "mode": "100644",
+      "sha256": "31f65f40cca43b37332ac1b45f9254648f87cdf6669f433711039eb800144da0"
+    },
+    "evals/pos-cbioportal-alterations-alk/prompt.md": {
+      "mode": "100644",
+      "sha256": "888998a0f068473b983ce9449edeb83c3fc389becfa42995093bdffc321ad0ba"
+    },
+    "evals/pos-cbioportal-expression-mycn/graders/reporting.md": {
+      "mode": "100644",
+      "sha256": "4dacdf8464d04f188e2ab0908ffdb5bdd36dc0813aa00a5a29f7e43055773581"
+    },
+    "evals/pos-cbioportal-expression-mycn/graders/right-tool.md": {
+      "mode": "100644",
+      "sha256": "dc92c2ef4b430ee397a1850f8c28d5f7aea811c1f51b7b1f757ac4cc7bc3833a"
+    },
+    "evals/pos-cbioportal-expression-mycn/prompt.md": {
+      "mode": "100644",
+      "sha256": "e1839203f11759ec49cfa61903dfff72680dde136e88759dd633875b9f8f5b7d"
+    },
+    "evals/pos-cbioportal-mutsig-brca/graders/reporting.md": {
+      "mode": "100644",
+      "sha256": "3d7b3171eb92d06574ddd8b40a4f4f19b0d607cf0acf47cee5601b194836c657"
+    },
+    "evals/pos-cbioportal-mutsig-brca/graders/right-tool.md": {
+      "mode": "100644",
+      "sha256": "37603333d8027168022ad9df0c38185d401b39764b859937408a038a00174eb6"
+    },
+    "evals/pos-cbioportal-mutsig-brca/prompt.md": {
+      "mode": "100644",
+      "sha256": "e8ebf20eedc5a799f2be8b980ac6123d58bdc2b162cf43474f300500b2bf9845"
+    },
+    "evals/pos-cbioportal-studies-pediatric/graders/reporting.md": {
+      "mode": "100644",
+      "sha256": "4dacdf8464d04f188e2ab0908ffdb5bdd36dc0813aa00a5a29f7e43055773581"
+    },
+    "evals/pos-cbioportal-studies-pediatric/graders/right-tool.md": {
+      "mode": "100644",
+      "sha256": "c1378b5f854895076cdbfe10bec3bf94f3f24c61bbb63c7618a9e5c7b5b69392"
+    },
+    "evals/pos-cbioportal-studies-pediatric/prompt.md": {
+      "mode": "100644",
+      "sha256": "ad130f5379109fd9e1d91299506f47058afe9f3b14ed11fb10e6ab7ae232b906"
+    },
+    "evals/pos-ccle-alk-lines/graders/reporting.md": {
+      "mode": "100644",
+      "sha256": "4dacdf8464d04f188e2ab0908ffdb5bdd36dc0813aa00a5a29f7e43055773581"
+    },
+    "evals/pos-ccle-alk-lines/graders/right-tool.md": {
+      "mode": "100644",
+      "sha256": "117986f77626b9563ed111e944af660c96bad2090224aa33c72aaf1aa851b8a5"
+    },
+    "evals/pos-ccle-alk-lines/prompt.md": {
+      "mode": "100644",
+      "sha256": "4e9a16946b3781b3ffe5669873464b63c7e7d6d2b164b29eb4c49b1242a0b63e"
+    },
+    "evals/pos-ccle-kras-lineage/graders/reporting.md": {
+      "mode": "100644",
+      "sha256": "4dacdf8464d04f188e2ab0908ffdb5bdd36dc0813aa00a5a29f7e43055773581"
+    },
+    "evals/pos-ccle-kras-lineage/graders/right-tool.md": {
+      "mode": "100644",
+      "sha256": "117986f77626b9563ed111e944af660c96bad2090224aa33c72aaf1aa851b8a5"
+    },
+    "evals/pos-ccle-kras-lineage/prompt.md": {
+      "mode": "100644",
+      "sha256": "296804dbf3140e63ddf70f45ef05b5d2515198d866dc13fe8a7905bd88420a0c"
+    },
+    "evals/pos-expression-retired-bar/graders/geometry-and-disclosure.md": {
+      "mode": "100644",
+      "sha256": "67a7fe6fdb4fd92d29aea46d48df2605ef025a99326992a4fa649da53384619d"
+    },
+    "evals/pos-expression-retired-bar/graders/reporting.md": {
+      "mode": "100644",
+      "sha256": "4dacdf8464d04f188e2ab0908ffdb5bdd36dc0813aa00a5a29f7e43055773581"
+    },
+    "evals/pos-expression-retired-bar/graders/right-tool.md": {
+      "mode": "100644",
+      "sha256": "832facf580fd85b3dc627730e862b4812638e16fe495962848926612f9d03b03"
+    },
+    "evals/pos-expression-retired-bar/prompt.md": {
+      "mode": "100644",
+      "sha256": "28df90e4c74359a0abd41de1347d5e005fd289cc5284d375a9e11538eda32a22"
+    },
+    "evals/pos-geo-heatmap-tox/graders/reporting.md": {
+      "mode": "100644",
+      "sha256": "4dacdf8464d04f188e2ab0908ffdb5bdd36dc0813aa00a5a29f7e43055773581"
+    },
+    "evals/pos-geo-heatmap-tox/graders/right-tool.md": {
+      "mode": "100644",
+      "sha256": "b644c21aab8ae2ddf3372c6acc9418f4fa99e380e42aecaf3c5c8c3420b80a71"
+    },
+    "evals/pos-geo-heatmap-tox/prompt.md": {
+      "mode": "100644",
+      "sha256": "b5ee5eff2f28a01e552c43e1e2cb36c0983db141ecb6dc911d9a2e077315ce04"
+    },
+    "evals/pos-geo-plot-mycn-stage/graders/reporting.md": {
+      "mode": "100644",
+      "sha256": "4dacdf8464d04f188e2ab0908ffdb5bdd36dc0813aa00a5a29f7e43055773581"
+    },
+    "evals/pos-geo-plot-mycn-stage/graders/right-tool.md": {
+      "mode": "100644",
+      "sha256": "924dd57c0be1c1de0428f62486543db13ee14bf89a448164fe3497a00f683f21"
+    },
+    "evals/pos-geo-plot-mycn-stage/prompt.md": {
+      "mode": "100644",
+      "sha256": "fdcc8e4174f2ab067fe5ef6eaf28f4478b9d860eb7fc60bad3540c74e7297d92"
+    },
+    "evals/pos-geo-search-neuroblastoma/graders/reporting.md": {
+      "mode": "100644",
+      "sha256": "4dacdf8464d04f188e2ab0908ffdb5bdd36dc0813aa00a5a29f7e43055773581"
+    },
+    "evals/pos-geo-search-neuroblastoma/graders/right-tool.md": {
+      "mode": "100644",
+      "sha256": "a31649066bd27a41f0055c4bc0cef04d9fdd618d9a0f54d28466919df7cee3ba"
+    },
+    "evals/pos-geo-search-neuroblastoma/prompt.md": {
+      "mode": "100644",
+      "sha256": "de887013a7725358eab4a649db40f73303f608e9925d969b23767a3fa264d0e4"
+    },
+    "evals/pos-geo-series-samples/graders/reporting.md": {
+      "mode": "100644",
+      "sha256": "4dacdf8464d04f188e2ab0908ffdb5bdd36dc0813aa00a5a29f7e43055773581"
+    },
+    "evals/pos-geo-series-samples/graders/right-tool.md": {
+      "mode": "100644",
+      "sha256": "888575430a3a5cc54f5b3034b1b574a28fa1d651710c7653ab2e96fa13963b6a"
+    },
+    "evals/pos-geo-series-samples/prompt.md": {
+      "mode": "100644",
+      "sha256": "494cfea0d46a0b341baa7b7941c61160c70c0b8ae96261a28397bd6e47db5a1c"
+    },
+    "evals/pos-geo-survival-gse39582/graders/reporting.md": {
+      "mode": "100644",
+      "sha256": "4dacdf8464d04f188e2ab0908ffdb5bdd36dc0813aa00a5a29f7e43055773581"
+    },
+    "evals/pos-geo-survival-gse39582/graders/right-tool.md": {
+      "mode": "100644",
+      "sha256": "b3de1f7566450d008224ea7763f083086ce6dfc3ebfac9e05f367764af59b7e9"
+    },
+    "evals/pos-geo-survival-gse39582/prompt.md": {
+      "mode": "100644",
+      "sha256": "ddc64304b63028786f0f470f7d2ef882db6ee2dd8577d5090b83056b81104326"
+    },
+    "evals/pos-gtex-brain-alk/graders/reporting.md": {
+      "mode": "100644",
+      "sha256": "4dacdf8464d04f188e2ab0908ffdb5bdd36dc0813aa00a5a29f7e43055773581"
+    },
+    "evals/pos-gtex-brain-alk/graders/right-tool.md": {
+      "mode": "100644",
+      "sha256": "bd141f51e7d01b78720e200ac246d4e6a31e516ac14c3e26b7fe2dee9bbeebd5"
+    },
+    "evals/pos-gtex-brain-alk/prompt.md": {
+      "mode": "100644",
+      "sha256": "9a66f2ada38875fb39ec011c97e8855d214b36ddead41104fcaab900fe5eafd3"
+    },
+    "evals/pos-gtex-tissue-mycn/graders/reporting.md": {
+      "mode": "100644",
+      "sha256": "4dacdf8464d04f188e2ab0908ffdb5bdd36dc0813aa00a5a29f7e43055773581"
+    },
+    "evals/pos-gtex-tissue-mycn/graders/right-tool.md": {
+      "mode": "100644",
+      "sha256": "bd141f51e7d01b78720e200ac246d4e6a31e516ac14c3e26b7fe2dee9bbeebd5"
+    },
+    "evals/pos-gtex-tissue-mycn/prompt.md": {
+      "mode": "100644",
+      "sha256": "d2b1e62cb3f1b1c6d49b7b7c765b02a56759f701f671bc66ed6367719e101616"
+    },
+    "evals/pos-imported-de-enrichment/graders/reporting.md": {
+      "mode": "100644",
+      "sha256": "dea8d9c5dff7431b30df0e9950f91dbfd5b8f2c4927cbd23953ce95dd2d1c8f0"
+    },
+    "evals/pos-imported-de-enrichment/graders/right-tool.md": {
+      "mode": "100644",
+      "sha256": "e0e2d26ea9d9ee60309d75d2fd2a4a00701caed2754f8abe3fcd77d9b37a7712"
+    },
+    "evals/pos-imported-de-enrichment/prompt.md": {
+      "mode": "100644",
+      "sha256": "18dacd743af2336b5d85e366d8aff0c613d4cfaae4f4d73c470b934985b57578"
+    },
+    "evals/pos-method-constant-z/graders/method-choice.md": {
+      "mode": "100644",
+      "sha256": "6cbb1334e9ceeee580d403a93a24317be3b5a13439aea5f9e0cfe6e2d7316f3f"
+    },
+    "evals/pos-method-constant-z/graders/right-tool.md": {
+      "mode": "100644",
+      "sha256": "6067b17decf260942302310b8718caaa562b4ca61e3714ef63b6e9cfe9e314b4"
+    },
+    "evals/pos-method-constant-z/prompt.md": {
+      "mode": "100644",
+      "sha256": "b429cc06838a996a532466d41349f95c4c83d583e14020b8d7b63fbdc061577e"
+    },
+    "evals/pos-method-depth-pca/graders/method-choice.md": {
+      "mode": "100644",
+      "sha256": "0b192bf501a07160ceaad68c8379f021f979b700f34dcda203d29f1435c3a2cb"
+    },
+    "evals/pos-method-depth-pca/graders/right-tool.md": {
+      "mode": "100644",
+      "sha256": "578f59b9341851be4e3e1a4c89d041cfcc437f498038be6a0ee9c43722a2639e"
+    },
+    "evals/pos-method-depth-pca/prompt.md": {
+      "mode": "100644",
+      "sha256": "78db7704ed44bad67294068dd6eb1518ddbe72a4a22f4b8f724d042e023f32da"
+    },
+    "evals/pos-method-geo-multiple-probes/graders/method-choice.md": {
+      "mode": "100644",
+      "sha256": "612f3ad3c63c53d586ebebdb4c19cf552834cebfe867d800f5ae55ae1d7bada4"
+    },
+    "evals/pos-method-geo-multiple-probes/graders/right-tool.md": {
+      "mode": "100644",
+      "sha256": "6f86cb0022a812528624a60d7791307ec8501d0881da6f06216c674b7f247a01"
+    },
+    "evals/pos-method-geo-multiple-probes/prompt.md": {
+      "mode": "100644",
+      "sha256": "c5af981c7fc3ee96ae7e372774b9f923254bfacc8b3a7f3746f3bb37d4a074cd"
+    },
+    "evals/pos-method-holm-family/graders/method-choice.md": {
+      "mode": "100644",
+      "sha256": "f3b29ce897fa9341c0c7f00a62eff445365a99230777d411728c17c80b6e0409"
+    },
+    "evals/pos-method-holm-family/graders/right-tool.md": {
+      "mode": "100644",
+      "sha256": "a333c15b7d62c406d0615ea8ab24578be4379048681283e1c5e415b839f3c3be"
+    },
+    "evals/pos-method-holm-family/prompt.md": {
+      "mode": "100644",
+      "sha256": "b718f7c594ec884e441cabc3e80d1ecdca5d684d1e25f5415f597e1e0c132e63"
+    },
+    "evals/pos-method-nanostring-controls/graders/method-choice.md": {
+      "mode": "100644",
+      "sha256": "f4a9ba2441cb9f101650f54c96d0593975b8cd9df3c0cd8da852de403642132b"
+    },
+    "evals/pos-method-nanostring-controls/graders/right-tool.md": {
+      "mode": "100644",
+      "sha256": "b44409ddcddb20879d188d34d63b53e0590fc43491b507544745aa017b1259d0"
+    },
+    "evals/pos-method-nanostring-controls/prompt.md": {
+      "mode": "100644",
+      "sha256": "7cbc00bf25765015cd96bb1d087a9a86b267b3d249220a7f8195185b73efec82"
+    },
+    "evals/pos-method-published-array/graders/method-choice.md": {
+      "mode": "100644",
+      "sha256": "52de307555f1b7e459ecc76f8bfc56000413f4af92cb7cbb8464e82d9695125e"
+    },
+    "evals/pos-method-published-array/graders/right-tool.md": {
+      "mode": "100644",
+      "sha256": "b44409ddcddb20879d188d34d63b53e0590fc43491b507544745aa017b1259d0"
+    },
+    "evals/pos-method-published-array/prompt.md": {
+      "mode": "100644",
+      "sha256": "5eaced243f802352d2e7945f62ac15fc93282267ca95b19716e6e707bb13e764"
+    },
+    "evals/pos-method-rna-count-display/graders/method-choice.md": {
+      "mode": "100644",
+      "sha256": "c48e6f14a5e7c4bf509e9f4f6b4b8d3fb8618f24eabb81c641ce7914235909d5"
+    },
+    "evals/pos-method-rna-count-display/graders/right-tool.md": {
+      "mode": "100644",
+      "sha256": "b44409ddcddb20879d188d34d63b53e0590fc43491b507544745aa017b1259d0"
+    },
+    "evals/pos-method-rna-count-display/prompt.md": {
+      "mode": "100644",
+      "sha256": "50b93f2c206751ea5b82ca4b6f916c80cbb4bb8f59e4fabb8893ecc4323e3721"
+    },
+    "evals/pos-method-separate-series/graders/method-choice.md": {
+      "mode": "100644",
+      "sha256": "4dda2a1f9ce4fcf372c9a342ca2d39bd18dd1877b012c9fc85ae1157fec2712c"
+    },
+    "evals/pos-method-separate-series/graders/right-tool.md": {
+      "mode": "100644",
+      "sha256": "b44409ddcddb20879d188d34d63b53e0590fc43491b507544745aa017b1259d0"
+    },
+    "evals/pos-method-separate-series/prompt.md": {
+      "mode": "100644",
+      "sha256": "e2665071785ba3aa93c8053d5baea551f5e0bf007bae2bddf3dc496bf47c7092"
+    },
+    "evals/pos-method-subset-before-limits/graders/method-choice.md": {
+      "mode": "100644",
+      "sha256": "02672f8f951c08be02b1b0b82d7734a02d995a01d6bd53e63ebdf7b79428cf2b"
+    },
+    "evals/pos-method-subset-before-limits/graders/right-tool.md": {
+      "mode": "100644",
+      "sha256": "a333c15b7d62c406d0615ea8ab24578be4379048681283e1c5e415b839f3c3be"
+    },
+    "evals/pos-method-subset-before-limits/prompt.md": {
+      "mode": "100644",
+      "sha256": "dc7a046a3f07287c5cf475fb7ed2fb70df559c95382e8b18ff0623f773315515"
+    },
+    "evals/pos-method-tempo-probes/graders/method-choice.md": {
+      "mode": "100644",
+      "sha256": "1e1d31ada1cb3e44493a024b211ee6f17ec49d725e4cfb1080ef2cffd7b6d3b8"
+    },
+    "evals/pos-method-tempo-probes/graders/right-tool.md": {
+      "mode": "100644",
+      "sha256": "b44409ddcddb20879d188d34d63b53e0590fc43491b507544745aa017b1259d0"
+    },
+    "evals/pos-method-tempo-probes/prompt.md": {
+      "mode": "100644",
+      "sha256": "f19cc75d05cb5f5c603e61b57fa8de4d18caa21c415bf4c15bff7d95a3d505a1"
+    },
+    "evals/pos-method-tpm-lengths/graders/method-choice.md": {
+      "mode": "100644",
+      "sha256": "001b6e97763098d388681fe02cba619a4c363898c4aa68547266a9a5ea89b0eb"
+    },
+    "evals/pos-method-tpm-lengths/graders/right-tool.md": {
+      "mode": "100644",
+      "sha256": "2863c3d87407c56b8d03550497e81b73715ec8cff7fdab8f0a312a8c1661242d"
+    },
+    "evals/pos-method-tpm-lengths/prompt.md": {
+      "mode": "100644",
+      "sha256": "7d68d7606ded2d874b038ddeb1e7c0b9c685440b0f6774efdb4226558e3325cd"
+    },
+    "evals/pos-method-tukey-once/graders/method-choice.md": {
+      "mode": "100644",
+      "sha256": "677a51ea5d30d40bedfb685631ba91ad7142d4352c7593d7f12bc3002f0507bd"
+    },
+    "evals/pos-method-tukey-once/graders/right-tool.md": {
+      "mode": "100644",
+      "sha256": "a333c15b7d62c406d0615ea8ab24578be4379048681283e1c5e415b839f3c3be"
+    },
+    "evals/pos-method-tukey-once/prompt.md": {
+      "mode": "100644",
+      "sha256": "074eaf844f34cf42147a2d7dcb100f1a954ac1b95a8601c1757c7f54b9e918df"
+    },
+    "evals/pos-method-volcano-cap/graders/method-choice.md": {
+      "mode": "100644",
+      "sha256": "e7fbe7296c4cb5c264c1d9b0160d8fdc572095b47e97477642b94185a9c466ed"
+    },
+    "evals/pos-method-volcano-cap/graders/right-tool.md": {
+      "mode": "100644",
+      "sha256": "8dc1e0a7705378493a9078cea3349406b480ca497f5c184880f177e607b84475"
+    },
+    "evals/pos-method-volcano-cap/prompt.md": {
+      "mode": "100644",
+      "sha256": "bd2af2f1fe3cf8bedc0dc6f4a864d31aa6895926f52a00777f86f1362cdb4b35"
+    },
+    "evals/pos-method-welch-means/graders/method-choice.md": {
+      "mode": "100644",
+      "sha256": "235d0bbc1a5dd75a350e76ab6c2784d46b7fc2ea4a3398618442fe43b61fc221"
+    },
+    "evals/pos-method-welch-means/graders/right-tool.md": {
+      "mode": "100644",
+      "sha256": "a333c15b7d62c406d0615ea8ab24578be4379048681283e1c5e415b839f3c3be"
+    },
+    "evals/pos-method-welch-means/prompt.md": {
+      "mode": "100644",
+      "sha256": "249aac798d0f3d5a8a768de3245f8e8eff4c86c84910c53d099b6f343e3ddec4"
+    },
+    "evals/pos-report-html-only/graders/reporting.md": {
+      "mode": "100644",
+      "sha256": "bc2e4c3177bf29ffc5ffeb7f5756559454c42b7f544c22053481aa37ef531275"
+    },
+    "evals/pos-report-html-only/graders/right-tool.md": {
+      "mode": "100644",
+      "sha256": "b1b9d6a655becc100bdec8a08a0a7806683e2cd68a00a608773a980c2f1cae01"
+    },
+    "evals/pos-report-html-only/prompt.md": {
+      "mode": "100644",
+      "sha256": "e901ac3bf390aa88214fc1e1c8f23f0c26fb386e66e803672f0ce712fc6fbf46"
+    },
+    "evals/pos-report-pair/graders/reporting.md": {
+      "mode": "100644",
+      "sha256": "cf23d38241e1132aec4d7faeaf3b8f22b250e576f88dade387879e0929cae858"
+    },
+    "evals/pos-report-pair/graders/right-tool.md": {
+      "mode": "100644",
+      "sha256": "b1b9d6a655becc100bdec8a08a0a7806683e2cd68a00a608773a980c2f1cae01"
+    },
+    "evals/pos-report-pair/prompt.md": {
+      "mode": "100644",
+      "sha256": "b5808f79db3f3e3408bf40613c07941432a9ddfcc078c196ab3e63753d44fa58"
+    },
+    "evals/pos-report-related/graders/reporting.md": {
+      "mode": "100644",
+      "sha256": "299a4fe5717c9e2baba37c9e25399137a92118396b7d54c348946f8fd9a185a3"
+    },
+    "evals/pos-report-related/graders/right-tool.md": {
+      "mode": "100644",
+      "sha256": "b1b9d6a655becc100bdec8a08a0a7806683e2cd68a00a608773a980c2f1cae01"
+    },
+    "evals/pos-report-related/prompt.md": {
+      "mode": "100644",
+      "sha256": "100b6be339ffa2a08ad0566c90269ef150903604a158d1141b09cad1f82ccb7a"
+    },
+    "evals/pos-report-separate/graders/reporting.md": {
+      "mode": "100644",
+      "sha256": "cf6ec36ce67be890e7ef93d0154781e248d0c23f58a64bf23b9abbd5b00b9b48"
+    },
+    "evals/pos-report-separate/graders/right-tool.md": {
+      "mode": "100644",
+      "sha256": "b1b9d6a655becc100bdec8a08a0a7806683e2cd68a00a608773a980c2f1cae01"
+    },
+    "evals/pos-report-separate/prompt.md": {
+      "mode": "100644",
+      "sha256": "5a4e8f1d2a05b37420c3c6cb183e13d39c0a29fd8268820a2e7e94b46cf43020"
+    },
+    "evals/pos-report-single/graders/reporting.md": {
+      "mode": "100644",
+      "sha256": "d075d74bb1555e6373c16a46984cf3071bcd8417ab3a20deccabcca2c40e2a82"
+    },
+    "evals/pos-report-single/graders/right-tool.md": {
+      "mode": "100644",
+      "sha256": "b1b9d6a655becc100bdec8a08a0a7806683e2cd68a00a608773a980c2f1cae01"
+    },
+    "evals/pos-report-single/prompt.md": {
+      "mode": "100644",
+      "sha256": "cde5858ba3535bde03bd2dfe5f214fcbb33baefab8c3d801092aac1f6e56121d"
+    },
+    "evals/pos-tcga-correlates-esr1/graders/reporting.md": {
+      "mode": "100644",
+      "sha256": "4dacdf8464d04f188e2ab0908ffdb5bdd36dc0813aa00a5a29f7e43055773581"
+    },
+    "evals/pos-tcga-correlates-esr1/graders/right-tool.md": {
+      "mode": "100644",
+      "sha256": "57da2b40b5c8e00415bc795c37da1536c7734f016a5f5356ee17af2cd21991f8"
+    },
+    "evals/pos-tcga-correlates-esr1/prompt.md": {
+      "mode": "100644",
+      "sha256": "20442e05121bdc278733cc3d40171904aec459706a48c0ad512a1509918fa26b"
+    },
+    "evals/pos-tcga-de-subtype/graders/reporting.md": {
+      "mode": "100644",
+      "sha256": "4dacdf8464d04f188e2ab0908ffdb5bdd36dc0813aa00a5a29f7e43055773581"
+    },
+    "evals/pos-tcga-de-subtype/graders/right-tool.md": {
+      "mode": "100644",
+      "sha256": "77e8d7fd0ca664f93c26ce635464f98932fdec63378c899e477372be7217dfbb"
+    },
+    "evals/pos-tcga-de-subtype/prompt.md": {
+      "mode": "100644",
+      "sha256": "426b261d738ef67a16b1a328e313179a9edec13c13eb4ce32b3c6ffc7eaf00c4"
+    },
+    "evals/pos-tcga-de-tumor-normal/graders/reporting.md": {
+      "mode": "100644",
+      "sha256": "4dacdf8464d04f188e2ab0908ffdb5bdd36dc0813aa00a5a29f7e43055773581"
+    },
+    "evals/pos-tcga-de-tumor-normal/graders/right-tool.md": {
+      "mode": "100644",
+      "sha256": "77e8d7fd0ca664f93c26ce635464f98932fdec63378c899e477372be7217dfbb"
+    },
+    "evals/pos-tcga-de-tumor-normal/prompt.md": {
+      "mode": "100644",
+      "sha256": "f47b9ac644a94ef602e134a8521966982a001e56a4ce341b4d539f1d702b547e"
+    },
+    "evals/pos-tcga-heatmap-ifn/graders/reporting.md": {
+      "mode": "100644",
+      "sha256": "4dacdf8464d04f188e2ab0908ffdb5bdd36dc0813aa00a5a29f7e43055773581"
+    },
+    "evals/pos-tcga-heatmap-ifn/graders/right-tool.md": {
+      "mode": "100644",
+      "sha256": "9957776bfb89c2cfaaf857edef81b0e75bc967b989c8ce8f143454eaec4725e5"
+    },
+    "evals/pos-tcga-heatmap-ifn/prompt.md": {
+      "mode": "100644",
+      "sha256": "542bea38fe93ae7babc6dfa9791eeaa7db95a0496905b77d6db24b2776c66d8d"
+    },
+    "evals/pos-tcga-pancancer-myc/graders/reporting.md": {
+      "mode": "100644",
+      "sha256": "4dacdf8464d04f188e2ab0908ffdb5bdd36dc0813aa00a5a29f7e43055773581"
+    },
+    "evals/pos-tcga-pancancer-myc/graders/right-tool.md": {
+      "mode": "100644",
+      "sha256": "87c3ad07a35fd3bbd46486bdddae7a40072f76b980d70133e43bde77d524ec4b"
+    },
+    "evals/pos-tcga-pancancer-myc/prompt.md": {
+      "mode": "100644",
+      "sha256": "3c83a51eaf837e0ee82dfb6da95e0a973c66a43584148641e87ded582fd1659d"
+    },
+    "evals/pos-tcga-subtype-erbb2/graders/reporting.md": {
+      "mode": "100644",
+      "sha256": "4dacdf8464d04f188e2ab0908ffdb5bdd36dc0813aa00a5a29f7e43055773581"
+    },
+    "evals/pos-tcga-subtype-erbb2/graders/right-tool.md": {
+      "mode": "100644",
+      "sha256": "832facf580fd85b3dc627730e862b4812638e16fe495962848926612f9d03b03"
+    },
+    "evals/pos-tcga-subtype-erbb2/prompt.md": {
+      "mode": "100644",
+      "sha256": "0d43e30c31181dab1772fba1edec1a4373765c8b4ed48fbe86bec384aa2b1a9a"
+    },
+    "evals/pos-tcga-survival-myc-lihc/graders/reporting.md": {
+      "mode": "100644",
+      "sha256": "4dacdf8464d04f188e2ab0908ffdb5bdd36dc0813aa00a5a29f7e43055773581"
+    },
+    "evals/pos-tcga-survival-myc-lihc/graders/right-tool.md": {
+      "mode": "100644",
+      "sha256": "2f632ae20208a88d9602d37cafe430d98a0a41a725babc904093458c75b81728"
+    },
+    "evals/pos-tcga-survival-myc-lihc/prompt.md": {
+      "mode": "100644",
+      "sha256": "231275a49bfc909f2b31e8377383ae9074d012f9e435cba7e4af31fa2ebb0202"
+    },
+    "evals/pos-tcga-survival-pan-cd274/graders/reporting.md": {
+      "mode": "100644",
+      "sha256": "4dacdf8464d04f188e2ab0908ffdb5bdd36dc0813aa00a5a29f7e43055773581"
+    },
+    "evals/pos-tcga-survival-pan-cd274/graders/right-tool.md": {
+      "mode": "100644",
+      "sha256": "5b5e471ce59bceddbc01b001c6f0d2b211ff2e400ba5b6b7e681dc18e2ab484e"
+    },
+    "evals/pos-tcga-survival-pan-cd274/prompt.md": {
+      "mode": "100644",
+      "sha256": "18864a6c6c3e56417232e222e027447b807b100ab9c627b78a18449363ce5dbf"
+    },
+    "evals/pos-tcga-survival-tp53-mutation/graders/reporting.md": {
+      "mode": "100644",
+      "sha256": "4dacdf8464d04f188e2ab0908ffdb5bdd36dc0813aa00a5a29f7e43055773581"
+    },
+    "evals/pos-tcga-survival-tp53-mutation/graders/right-tool.md": {
+      "mode": "100644",
+      "sha256": "2f632ae20208a88d9602d37cafe430d98a0a41a725babc904093458c75b81728"
+    },
+    "evals/pos-tcga-survival-tp53-mutation/prompt.md": {
+      "mode": "100644",
+      "sha256": "08550fa879e5e4372fee2facc635c1dc98b9c774a9ab78083ec9f41861fb2f5e"
+    },
+    "evals/pos-tcga-tumor-normal-egfr/graders/reporting.md": {
+      "mode": "100644",
+      "sha256": "4dacdf8464d04f188e2ab0908ffdb5bdd36dc0813aa00a5a29f7e43055773581"
+    },
+    "evals/pos-tcga-tumor-normal-egfr/graders/right-tool.md": {
+      "mode": "100644",
+      "sha256": "b1b9d6a655becc100bdec8a08a0a7806683e2cd68a00a608773a980c2f1cae01"
+    },
+    "evals/pos-tcga-tumor-normal-egfr/prompt.md": {
+      "mode": "100644",
+      "sha256": "d1465f204239a56e6e7c640bbe0f4f11e36eacf68d01a1c68a433ecf61154fe6"
+    },
+    "evals/pos-tcga-tumor-normal-tp53/graders/reporting.md": {
+      "mode": "100644",
+      "sha256": "4dacdf8464d04f188e2ab0908ffdb5bdd36dc0813aa00a5a29f7e43055773581"
+    },
+    "evals/pos-tcga-tumor-normal-tp53/graders/right-tool.md": {
+      "mode": "100644",
+      "sha256": "b1b9d6a655becc100bdec8a08a0a7806683e2cd68a00a608773a980c2f1cae01"
+    },
+    "evals/pos-tcga-tumor-normal-tp53/prompt.md": {
+      "mode": "100644",
+      "sha256": "315e96fb8fef769f13267474967e03f47e127fde7ddfd9145b80214afe8a62af"
+    },
+    "evals/pos-tcga-two-gene-correlation/graders/reporting.md": {
+      "mode": "100644",
+      "sha256": "4dacdf8464d04f188e2ab0908ffdb5bdd36dc0813aa00a5a29f7e43055773581"
+    },
+    "evals/pos-tcga-two-gene-correlation/graders/right-tool.md": {
+      "mode": "100644",
+      "sha256": "832facf580fd85b3dc627730e862b4812638e16fe495962848926612f9d03b03"
+    },
+    "evals/pos-tcga-two-gene-correlation/prompt.md": {
+      "mode": "100644",
+      "sha256": "c6d078a42cb9d134c91f54a9c61f684f98c577832b5977bb9f4cc5f8466b6fd8"
+    },
+    "evals/pos-treehouse-mycn-pediatric/graders/reporting.md": {
+      "mode": "100644",
+      "sha256": "4dacdf8464d04f188e2ab0908ffdb5bdd36dc0813aa00a5a29f7e43055773581"
+    },
+    "evals/pos-treehouse-mycn-pediatric/graders/right-tool.md": {
+      "mode": "100644",
+      "sha256": "91d4c5229cffbcaad4a81554322602edb57a24c169686a1c3f78674701dc11fe"
+    },
+    "evals/pos-treehouse-mycn-pediatric/prompt.md": {
+      "mode": "100644",
+      "sha256": "ca007589a23378b2362b960d4919fbfc39b1f2165ff2f9ad520e89d1fb847231"
+    },
+    "evals/pos-treehouse-phox2b/graders/reporting.md": {
+      "mode": "100644",
+      "sha256": "4dacdf8464d04f188e2ab0908ffdb5bdd36dc0813aa00a5a29f7e43055773581"
+    },
+    "evals/pos-treehouse-phox2b/graders/right-tool.md": {
+      "mode": "100644",
+      "sha256": "91d4c5229cffbcaad4a81554322602edb57a24c169686a1c3f78674701dc11fe"
+    },
+    "evals/pos-treehouse-phox2b/prompt.md": {
+      "mode": "100644",
+      "sha256": "9481c3d98c156760be238fac61a4fa763428839d1edf9ad638dd1f502142963b"
+    },
+    "evals/run-codex.py": {
+      "mode": "100644",
+      "sha256": "0da728acd9fc199de0f47001407c15841c1be7d0d0e0e828061d51061e28b776"
+    },
+    "evals/summarize.py": {
+      "mode": "100644",
+      "sha256": "80652ccef2dcba007e79f6cfa73658f50931a08781ed2e3487ae3f7690ae3531"
+    },
+    "evals/test-method-choice.py": {
+      "mode": "100644",
+      "sha256": "dc15897560739d20da383ff22607de00c51f263652ccb9c2dacc49c173e0c1db"
+    },
+    "evals/test-run-codex.py": {
+      "mode": "100644",
+      "sha256": "8b0b1f4d144da09cea4202d7b5a5daace51cb3c187b01945acc792de17fbeb60"
+    },
+    "hooks/hooks.json": {
+      "mode": "100644",
+      "sha256": "b1ded25bf92c6f727a0177fae6264eee7117b8f2debcdb32c29b8e5e449f8c8a"
+    },
+    "libexec/genefox-plugin-install.ps1": {
+      "mode": "100644",
+      "sha256": "816face36fe475a8bdeb287e2ff32a5c4362f7873a646115ca89f422702c230c"
+    },
+    "libexec/install-genefox-cli.ps1": {
+      "mode": "100644",
+      "sha256": "034636113064f0aeccd5585f1ba27f5a4b1e5e409ebb2e6c5f2c86d99d888b59"
+    },
+    "libexec/install-genefox-cli.sh": {
+      "mode": "100755",
+      "sha256": "2db12f76ae489f2dcb3a308cad57a02c7919750b46725e535c2ca7128ed22154"
+    },
+    "opencode/opencode.json": {
+      "mode": "100644",
+      "sha256": "58c5ec5d8b0d7b4de56a1a080655e690b2047d41ef729b3c9300aa1c6ca3235c"
+    },
+    "skills/genefox-differential/SKILL.md": {
+      "mode": "100644",
+      "sha256": "8905b08fa3bef79b5b2787e9546ce211125c6d9790ff1b00533aac9b031edd64"
+    },
+    "skills/genefox-geo/SKILL.md": {
+      "mode": "100644",
+      "sha256": "4a41699a3fee98792c9792842efac8cbd40f84925ac34e38356611656962cc2b"
+    },
+    "skills/genefox-reference/SKILL.md": {
+      "mode": "100644",
+      "sha256": "57faefb5833e588f1ddb6c5ddd58289b23eed20032f4e22016aad5cb74340f41"
+    },
+    "skills/genefox-reporting/SKILL.md": {
+      "mode": "100644",
+      "sha256": "a3efc97a278fbd14bf88a161f289fb73edef8f182a866fcd1fa73a293fed8181"
+    },
+    "skills/genefox-reporting/assets/GeneFoxReportMark1200.png": {
+      "mode": "100644",
+      "sha256": "774e7f4bcbbb2886fc917aa3d58efef05962029f99413076a035e34e7303906c"
+    },
+    "skills/genefox-reporting/references/method-choice.md": {
+      "mode": "100644",
+      "sha256": "7d9d8944fbfd3937a42cbe2b44893af0b70874fe78d23e544568e2d48784511a"
+    },
+    "skills/genefox-setup/SKILL.md": {
+      "mode": "100644",
+      "sha256": "33827bfb3703a67419731023603869ab3713da3287df6364d6fd34773ea80d45"
+    },
+    "skills/genefox-survival/SKILL.md": {
+      "mode": "100644",
+      "sha256": "871d9c305ff0eca1072baf24c7a1ef4f7a071902c144f5c2287ec8a10a70acee"
+    },
+    "skills/genefox-tcga-gene/SKILL.md": {
+      "mode": "100644",
+      "sha256": "71527040c1fc91c664cccdbc92abc593dc1e619640d7d7caaeaa385436970068"
+    }
+  },
+  "license": "Apache-2.0",
+  "package_version": "0.1.0",
+  "repository": "https://github.com/vindhyadatascience/genefox-plugins",
+  "runtime": {
+    "abi": 1,
+    "bundled": false,
+    "license": "proprietary",
+    "sdk_contract": 1,
+    "tool_catalogue_sha256": "3b437ccc3e2306815c0c67a175cad3b0cfa21b73f67a3f6456f34c3e9b7ded2f"
+  },
+  "schema_version": 1,
+  "source_commit": "acee13172788410313eeedff4066acfc461d3403",
+  "source_path": "Integrations/agent-plugins"
+}
