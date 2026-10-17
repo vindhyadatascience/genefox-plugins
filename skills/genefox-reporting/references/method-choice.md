@@ -157,6 +157,21 @@ organism and mapping disclosure. Never interpret an unresolved symbol as biologi
 absence or silently substitute an ortholog. Link the feature audit and CSV when returned. Do not select a probe by group separation or p-value, average
 probes silently, or claim a mapping the returned evidence does not establish.
 
+### M14: Numeric dose and time summaries are descriptive
+
+Inspect source metadata, exact concentration/time units, vehicle and biological replicate
+identity before choosing a series plot. Connected medians or means do not establish a fitted
+dose-response model, monotonicity, an EC50 or a treatment effect. Retain every observation and
+report n separately for each substance, condition and numeric level; do not silently pool them.
+Mean ± SD shows spread; SEM is not a 95% confidence interval. A pointwise Student-t mean
+interval assumes independent observations and within-level error assumptions, has no simultaneous
+coverage guarantee and is unavailable at n<2. Repeated-subject dependence requires a suitable
+model; this descriptive renderer does not fit one. Nominal concentrations assigned to solvent
+controls are not inferred zero doses. A log axis must refuse retained nonpositive levels rather
+than dropping controls. Do not convert units or invent plot capabilities. The numeric-series
+tool is QA-only while its compiled release flag is dark: inspect available tools and disclose
+its absence in ordinary releases; never replot GeneFox data with another library.
+
 ## Reporting and upkeep
 
 Quote returned statistics, scales, effective n, source identity, corrections and

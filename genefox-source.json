@@ -142,7 +142,7 @@
     },
     "evals/method-cases.json": {
       "mode": "100644",
-      "sha256": "15c5461d7cd10b0f27af57d056c4797ade7fc99e9ef0203337dcaa6c06051a24"
+      "sha256": "884fb87e03710a940e6ca04838cb3743b5a2125c6d5ac2bd8ede2dc427a62d7c"
     },
     "evals/mock-server.py": {
       "mode": "100755",
@@ -716,6 +716,18 @@
       "mode": "100644",
       "sha256": "7cbc00bf25765015cd96bb1d087a9a86b267b3d249220a7f8195185b73efec82"
     },
+    "evals/pos-method-numeric-dose-design/graders/method-choice.md": {
+      "mode": "100644",
+      "sha256": "f24cc11a612e6e7c22c4d8b652c8b56ea96a04acb16cfac533d1590966af00de"
+    },
+    "evals/pos-method-numeric-dose-design/graders/right-tool.md": {
+      "mode": "100644",
+      "sha256": "2863c3d87407c56b8d03550497e81b73715ec8cff7fdab8f0a312a8c1661242d"
+    },
+    "evals/pos-method-numeric-dose-design/prompt.md": {
+      "mode": "100644",
+      "sha256": "9a185e771afaa8cd7798d23d1ad40c6c9b310c06a85ff17c88643ea5f45563ed"
+    },
     "evals/pos-method-published-array/graders/method-choice.md": {
       "mode": "100644",
       "sha256": "52de307555f1b7e459ecc76f8bfc56000413f4af92cb7cbb8464e82d9695125e"
@@ -1094,7 +1106,7 @@
     },
     "skills/genefox-geo/SKILL.md": {
       "mode": "100644",
-      "sha256": "4a41699a3fee98792c9792842efac8cbd40f84925ac34e38356611656962cc2b"
+      "sha256": "3f0d5dfac5fbbc1c9fe8e0ee1726ef5428c1fd07d7ad6755e1a7c15481c3b969"
     },
     "skills/genefox-reference/SKILL.md": {
       "mode": "100644",
@@ -1110,7 +1122,7 @@
     },
     "skills/genefox-reporting/references/method-choice.md": {
       "mode": "100644",
-      "sha256": "7d9d8944fbfd3937a42cbe2b44893af0b70874fe78d23e544568e2d48784511a"
+      "sha256": "a1cedbd21edb07b9dc28913414bf52e83fad04bab81afb4ba13aa6edff119896"
     },
     "skills/genefox-setup/SKILL.md": {
       "mode": "100644",
@@ -1133,9 +1145,9 @@
     "bundled": false,
     "license": "proprietary",
     "sdk_contract": 1,
-    "tool_catalogue_sha256": "3b437ccc3e2306815c0c67a175cad3b0cfa21b73f67a3f6456f34c3e9b7ded2f"
+    "tool_catalogue_sha256": "f4c3e4cf383f2d67cf0f5bd5ea3bdeadb809110011163fe009f8ae589159ab35"
   },
   "schema_version": 1,
-  "source_commit": "acee13172788410313eeedff4066acfc461d3403",
+  "source_commit": "a8e0dcc21b3793d243a0bcac470dacb14359e8e2",
   "source_path": "Integrations/agent-plugins"
 }

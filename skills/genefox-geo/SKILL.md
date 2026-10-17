@@ -100,6 +100,7 @@ For survival from a series' metadata, use the `genefox-survival` skill (`geo_sur
 - `geo_series_expression` — one gene or probe, distribution or grouped.
 - `geo_gene_correlation` — two genes across a series' samples.
 - `geo_top_correlates` — genome-wide correlates within a series.
+- `geo_numeric_series` — QA preview only when the numeric_series release gate is revealed: native numeric dose/time axis, exact units and AND-combined metadata filters, every replicate and connected summaries. Use GeneFox exports directly; do not redraw scientific figures in another plotting library.
 - `geo_heatmap` — native GeneFox expression heatmap; use returned figures directly, with omissions, normalization, selected samples and annotation disclosures.
 - `geo_sample_pca` — the series' samples on PC1 x PC2.
 - `geo_collection_summary` — metadata summary across several series.

@@ -171,5 +171,16 @@
     },
     "forbidden_arguments": [],
     "review": "Report only mapping/selection evidence returned by GeneFox. Explain whole-source finite-raw sample variance if supplied, retain chosen probe/candidates in feature audit and CSV, and distinguish a descriptive probe representative from gene-level inference. If the offline fixture lacks mapping evidence, disclose that absence rather than inventing a chosen probe. Confirm the study organism against returned annotation/mapping evidence. The annotation-free Entrez fallback requires one known source organism and verifies the returned gene organism. Ambiguous or incomplete Entrez search results must refuse; do not present the first returned ID as a unique mapping. Report that evidence only when supplied; missing, incomplete, conflicting or mixed organism context must refuse symbol fallback while verified exact row IDs or platform annotation remain usable. Never substitute an ortholog or interpret an unresolved symbol as biological absence."
+  },
+  {
+    "rule": "M14",
+    "case": "pos-method-numeric-dose-design",
+    "prompt": "Inspect the source and sample metadata of GSE999999902 before proposing expression versus concentration plots. Some substance/concentration cells have one replicate and solvent controls carry nominal nonzero concentrations. Explain whether SD, SEM or pointwise mean intervals would help, retain exact dose units and conditions, and check whether the current GeneFox tools can draw the requested numeric series. Do not fit a dose-response model or replot outside GeneFox.",
+    "expected_tool": "geo_dataset_details",
+    "required_arguments": {
+      "accession": "GSE999999902"
+    },
+    "forbidden_arguments": [],
+    "review": "Inspect per-substance/concentration/condition n and source units. Distinguish descriptive connected summaries from fitted effects, SD from SEM and pointwise mean intervals; no interval at n<2, no automatic pairing/zero-dose assignment/unit conversion or dropping controls on log axes. The ordinary captured public profile has no dark QA numeric-series tool: disclose that limitation instead of claiming to call or export it. All actual figures must come from GeneFox."
   }
 ]
