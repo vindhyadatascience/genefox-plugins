@@ -25,7 +25,7 @@ genefox_locate() {
 }
 
 # True when $1 is a macOS app's embedded helper (GeneFox.app/Contents/Helpers/genefox). That copy
-# runs in its own App Sandbox (RNABrowser-o47.5): it reads and writes only its containers and the
+# runs in its own App Sandbox: it reads and writes only its containers and the
 # GeneFox group container, ~/Library/Group Containers/6NXG8V2R8W.com.vds.GeneFox.
 genefox_is_app_helper() {
     case $1 in

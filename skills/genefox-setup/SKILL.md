@@ -62,7 +62,3 @@ tool calls in their client as usual.
 - `account_status` — account and entitlement state of this server.
 - `list_coverage` — which app screens have a tool.
 - `list_operations` — the analyses GeneFox can perform.
-- `batch_explorer_run` — GeneFox Pro: one analysis across many genes or cohorts as one BH family.
-- `publication_studio_export` — GeneFox Pro: this session's figures arranged on journal pages, one PDF.
-- `dataset_radar_check` — GeneFox Pro: a saved GEO search or TCGA cohort filter, checked now.
-  These three are listed only when the linked account grants them; never suggest them otherwise.

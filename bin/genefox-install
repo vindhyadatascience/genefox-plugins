@@ -6,7 +6,7 @@ case $0 in
     *) genefox_script_dir=. ;;
 esac
 genefox_install_prefix=${GENEFOX_PREFIX:-${HOME:?HOME is required}/.local}
-# Read only the destination to find its notice; the verifier validates every option.
+# Read only the destination to find its notice; the verifier validates every other option.
 genefox_value_option=''
 genefox_help=false
 for genefox_argument in "$@"; do
@@ -15,12 +15,17 @@ for genefox_argument in "$@"; do
         genefox_value_option=''
     else
         case $genefox_argument in
-            --prefix|--version|--base|--pubkey-file) genefox_value_option=$genefox_argument ;;
+            --prefix|--version) genefox_value_option=$genefox_argument ;;
             --help|-h) genefox_help=true ;;
-            # The account helper is a system service (RNABrowser-rpwx): never from the plugin,
-            # which is a per-user install the user approved for the CLI alone.
-            --helper|--uninstall-helper|--helper-project|--helper-api-key|--helper-dry-run-root)
-                printf '%s\n' "genefox install: the plugin installs the command-line tools for your account only. The account helper is a system service and needs administrator rights: from a terminal, run \`sudo bash install-genefox-cli.sh --helper\` (or --uninstall-helper)." >&2
+            # The release location and its signing key stay pinned on the plugin path: text an
+            # agent reads could otherwise swap both and install unsigned code.
+            --base|--base=*|--pubkey-file|--pubkey-file=*)
+                printf '%s\n' "genefox install: the plugin installs only the pinned GeneFox release, verified with its pinned key. To use a mirror or another key, run install-genefox-cli.sh yourself from a terminal." >&2
+                exit 2 ;;
+            # The account helper is never set up from the plugin, which is a per-user install the
+            # user approved for the CLI alone.
+            --helper|--uninstall-helper|--helper-hardened|--uninstall-helper-hardened|--helper-project|--helper-api-key|--helper-dry-run-root|--helper*)
+                printf '%s\n' "genefox install: the plugin installs the command-line tools for your account only. Set up the account helper yourself from a terminal: \`bash install-genefox-cli.sh --helper\` for your account, or on Linux the system service, which needs administrator rights: \`sudo bash install-genefox-cli.sh --helper-hardened\` (--uninstall-helper or --uninstall-helper-hardened to remove)." >&2
                 exit 2 ;;
         esac
     fi

@@ -14,7 +14,7 @@ if defined GENEFOX_BIN if exist "%GENEFOX_BIN%" if not exist "%GENEFOX_BIN%\*" s
 if not defined genefox_executable for /f "delims=" %%G in ('where genefox.exe 2^>nul') do if not defined genefox_executable set "genefox_executable=%%G"
 if not defined genefox_executable if defined LOCALAPPDATA if exist "%LOCALAPPDATA%\Programs\GeneFox\bin\genefox.exe" set "genefox_executable=%LOCALAPPDATA%\Programs\GeneFox\bin\genefox.exe"
 rem The message is echoed outside any ( ) block: its own parentheses would close one, and cmd
-rem parses a block whole, so the launcher failed on every run, found or not (RNABrowser-b78.14).
+rem parses a block whole, so the launcher failed on every run, found or not.
 if defined genefox_executable goto run
 >&2 echo genefox not found: ask to run bin/genefox-install from the installed plugin root (bin/genefox-install.cmd on Windows), or set GENEFOX_BIN
 exit /b 127

@@ -1,6 +1,6 @@
-# Install the genefox command-line tool on Windows, per user (RNABrowser-o47.7), and optionally
-# the GeneFox account helper: per user by default (RNABrowser-wgd2.11), or as the hardened
-# service (RNABrowser-luhm).
+# Install the genefox command-line tool on Windows, per user, and optionally
+# the GeneFox account helper: per user by default, or as the hardened
+# service.
 #
 #   irm <release base>/install.ps1 | iex
 #   powershell -ExecutionPolicy Bypass -File install-genefox-cli.ps1 [-Prefix DIR] [-Version X.Y.Z] [-Base URL]
@@ -25,17 +25,19 @@
 #        bin\ holds
 #        <prefix>\share\genefox\Resources, share\genefox\GeneFoxCLI-ThirdParty-NOTICE.txt
 #      replacing a previous genefox install there and nothing else (including the
-#      bin\locus_genefox.{bundle,resources} an older release carried; RNABrowser-lod8).
+#      bin\locus_genefox.{bundle,resources} an older release carried).
 #   5. Adds <prefix>\bin to the user PATH (not with -NoModifyPath or GENEFOX_NO_MODIFY_PATH=1)
 #      and runs genefox --version.
 #
 # -Helper (or GENEFOX_HELPER=1) then sets up the per-user account helper, with no administrator
-# approval (RNABrowser-wgd2.11). The helper is genefox.exe itself, as `genefox helper`
-# (RNABrowser-lod8 part 2): `genefox helper setup` (this account's private folder under
+# approval. The helper is genefox.exe itself, as `genefox helper`:
+# `genefox helper setup` (this account's private folder under
 # %LOCALAPPDATA%\GeneFox\Helper, and its configuration); a `GeneFoxHelper` value under this
 # account's Run key (HKCU\Software\Microsoft\Windows\CurrentVersion\Run) that runs
-# `"<prefix>\bin\genefox.exe" helper start` at sign-in (`start` runs `genefox helper run` with no
-# window); and `genefox helper start` now. Refused from an elevated PowerShell. It runs as you, so
+# `"<prefix>\bin\genefoxw.exe" helper start` at sign-in (genefoxw.exe is genefox with no window,
+# `start` runs `genefox helper run` with no window; an older archive with no
+# genefoxw.exe gets `"<prefix>\bin\genefox.exe" helper start`, as before); and `genefox helper
+# start` now. An update rewrites an earlier version's genefox.exe value to genefoxw.exe. Refused from an elevated PowerShell. It runs as you, so
 # AI tools that run as you can use its sign-in: `setup` says so. It holds no sync key and does
 # not sync. An update moves a per-user helper an earlier version set up (bin\genefox-helper.exe
 # and its Run value) to genefox.exe. -UninstallHelper signs it (and only it) out, stops it,
@@ -43,8 +45,8 @@
 # first. genefox.exe stays.
 #
 # -HelperStrictAdminPrompt (or GENEFOX_HELPER_STRICT_ADMIN_PROMPT=1), with -HelperHardened, installs
-# the service in strict mode: link and unlink need Windows set to ask administrators every time
-# (RNABrowser-sila.2). Strict mode is sticky: a later -HelperHardened keeps it, unless given
+# the service in strict mode: link and unlink need Windows set to ask administrators every time.
+# Strict mode is sticky: a later -HelperHardened keeps it, unless given
 # -HelperAdminPromptDefault (or GENEFOX_HELPER_ADMIN_PROMPT_DEFAULT=1).
 #
 # -HelperHardened (or GENEFOX_HELPER_HARDENED=1) instead installs the account helper service,
@@ -76,16 +78,16 @@ param(
     [switch]$Helper = ($env:GENEFOX_HELPER -eq '1'),
     [switch]$UninstallHelper,
     [switch]$HelperHardened = ($env:GENEFOX_HELPER_HARDENED -eq '1'),
-    # With -HelperHardened: the service's strict mode (RNABrowser-sila.2), which accepts a link or
+    # With -HelperHardened: the service's strict mode, which accepts a link or
     # unlink only while Windows asks administrators every time (ConsentPromptBehaviorAdmin 2).
     [switch]$HelperStrictAdminPrompt = ($env:GENEFOX_HELPER_STRICT_ADMIN_PROMPT -eq '1'),
     # With -HelperHardened: leave strict mode. Strict mode is sticky, so without this a reinstall
-    # keeps it (RNABrowser-sila.2 review).
+    # keeps it.
     [switch]$HelperAdminPromptDefault = ($env:GENEFOX_HELPER_ADMIN_PROMPT_DEFAULT -eq '1'),
     [switch]$UninstallHelperHardened,
     [string]$HelperProject = '',
     [string]$HelperApiKey = '',
-    # Tests only (Scripts/cli-release/test-install.sh): run the hardened helper step's
+    # Tests only: run the hardened helper step's
     # verification unelevated against this folder, with the same administrators-only verifiers,
     # applying no permissions and running nothing.
     [string]$HelperDryRunRoot = '',
@@ -95,7 +97,7 @@ param(
 )
 
 # ---------------------------------------------------------------------------------------
-# Pinned by the release, identical to install-genefox-cli.sh (docs/CLIReleasePipeline.md).
+# Pinned by the release, identical to install-genefox-cli.sh.
 # GENEFOX_CLI_PUBKEY is the second line of the minisign .pub file (base64).
 $GENEFOX_CLI_PUBKEY = 'RWTc+F0bd3qlNlApONI2qRpbBAcrDfUhxdVUrsoaVYGdkaHjUWAB75BL'
 $GENEFOX_CLI_BASE_URL = 'https://storage.googleapis.com/vds-genefox-releases/genefox-cli'
@@ -110,7 +112,7 @@ Set-StrictMode -Version 2
 $PRODUCT = 'genefox-cli'
 
 # What both the unelevated install and the elevated helper step run, byte for byte: the elevated
-# step receives this same text (RNABrowser-luhm), so the checks it makes are the ones here.
+# step receives this same text, so the checks it makes are the ones here.
 $GeneFoxShared = @'
 # Windows PowerShell 5.1 turns a native program's stderr into a terminating error under
 # ErrorActionPreference Stop, so native calls run with Continue here and are judged by their
@@ -252,7 +254,7 @@ function Get-VerifiedArchive([string]$base, [string]$version, [string]$pubkey, [
 }
 '@
 
-# The elevated helper step's own pieces (RNABrowser-luhm). Defined here too, so the step can be
+# The elevated helper step's own pieces. Defined here too, so the step can be
 # exercised unelevated against a test root (Install-HelperStaged -DryRun).
 $GeneFoxHelperStage = @'
 $GENEFOX_TRUSTED_SIDS = @('S-1-5-18', 'S-1-5-32-544', 'S-1-5-80-956008885-3418522649-1831038044-1853292631-2271478464')
@@ -315,7 +317,7 @@ function Install-HelperStaged([string]$mode, [string]$version, [string]$base, [s
         $archive = Get-VerifiedArchive $base $version $pubkey $platform $stage
         $unpack = Join-Path $stage 'unpack'
         Expand-Archive -LiteralPath $archive -DestinationPath $unpack
-        # The helper is genefox.exe itself (RNABrowser-lod8 part 2).
+        # The helper is genefox.exe itself.
         $exe = Join-Path $unpack "genefox-cli-$version-$platform\bin\genefox.exe"
         if (-not (Test-Path -LiteralPath $exe -PathType Leaf)) { Fail "the $version release has no genefox.exe. Nothing was installed." }
         $arguments = @('helper', $mode)
@@ -461,13 +463,13 @@ function Install-GeneFoxCli($release, [string]$work) {
     $bin = Join-Path $Prefix 'bin'
     $share = Join-Path $Prefix 'share'
     New-Item -ItemType Directory -Force -Path $bin, $share | Out-Null
-    # The account helper is genefox.exe itself (RNABrowser-lod8 part 2); a genefox-helper.exe an
+    # The account helper is genefox.exe itself; a genefox-helper.exe an
     # older archive carries is never copied, and the hardened service is installed from its own
     # staged copy, never from here.
     $shipped = @(Get-ChildItem -LiteralPath (Join-Path $src 'bin') | Where-Object { $_.Name -ne 'genefox-helper.exe' })
     # Replace a previous genefox install (and only that): genefox's own names, and every
     # name this archive's bin\ ships (its runtime DLLs).
-    $owned = @('genefox.exe', 'genefox.commit', 'locus_genefox.resources', 'locus_genefox.bundle', 'locus_GenefoxTools.resources', 'locus_GenefoxTools.bundle') +
+    $owned = @('genefox.exe', 'genefoxw.exe', 'genefox.commit', 'locus_genefox.resources', 'locus_genefox.bundle', 'locus_GenefoxTools.resources', 'locus_GenefoxTools.bundle') +
         @($shipped | ForEach-Object { $_.Name })
     # A running per-user helper from this prefix holds genefox.exe and bin\'s runtime DLLs: stopped here, as late
     # as possible (everything is verified), and started again when the install ends either way.
@@ -510,14 +512,20 @@ function Get-HelperConfiguration {
     return @{ Project = $project; ApiKey = $apiKey }
 }
 
-# ---- the per-user account helper (RNABrowser-wgd2.11) ------------------------------------
-# Since RNABrowser-lod8 part 2 it is this prefix's genefox.exe, run as `genefox helper run`, and
-# started at sign-in by a value under this account's Run key (review (a)):
-# "<prefix>\bin\genefox.exe" helper start. An earlier version's was bin\genefox-helper.exe, with
-# the value "<genefox-helper.exe>" start; Move-LegacyUserHelper moves it to genefox.exe.
+# ---- the per-user account helper ------------------------------------
+# It is this prefix's genefox.exe, run as `genefox helper run`, and
+# started at sign-in by a value under this account's Run key:
+# "<prefix>\bin\genefoxw.exe" helper start (earlier, genefox.exe). An earlier
+# version's was bin\genefox-helper.exe, with the value "<genefox-helper.exe>" start;
+# Move-LegacyUserHelper moves it to genefox.exe.
 $HELPER_RUN_VALUE = 'GeneFoxHelper'
 
 function Get-GenefoxExe { return Join-Path (Join-Path $Prefix 'bin') 'genefox.exe' }
+# genefox with no window: a Windows-subsystem launcher that runs the
+# genefox.exe beside it with its arguments and CREATE_NO_WINDOW. Explorer starts Run values at
+# sign-in with no console, so genefox.exe itself gets a console window for as long as
+# `helper start` runs (measured); genefoxw.exe gets none.
+function Get-GenefoxwExe { return Join-Path (Join-Path $Prefix 'bin') 'genefoxw.exe' }
 function Get-LegacyHelperExe { return Join-Path (Join-Path $Prefix 'bin') 'genefox-helper.exe' }
 
 function Get-HelperRunKey {
@@ -531,10 +539,31 @@ function Get-HelperRunEntry {
     catch { return $null }
 }
 
+# The sign-in entry: `"<genefoxw.exe>" helper start`, so nothing shows at sign-in; with an
+# archive that has no genefoxw.exe (an older release), `"<genefox.exe>" helper start` as before.
+function Get-HelperRunCommand {
+    $launcher = if (Test-Path -LiteralPath (Get-GenefoxwExe) -PathType Leaf) { Get-GenefoxwExe } else { Get-GenefoxExe }
+    return "`"$launcher`" helper start"
+}
+
 function Set-HelperRunEntry {
     $key = Get-HelperRunKey
     if (-not (Test-Path -LiteralPath $key)) { New-Item -Path $key -Force | Out-Null }
-    New-ItemProperty -LiteralPath $key -Name $HELPER_RUN_VALUE -Value "`"$(Get-GenefoxExe)`" helper start" -PropertyType String -Force | Out-Null
+    New-ItemProperty -LiteralPath $key -Name $HELPER_RUN_VALUE -Value (Get-HelperRunCommand) -PropertyType String -Force | Out-Null
+}
+
+# An update rewrites this prefix's sign-in entry to the current form: an
+# earlier version's `"<genefox.exe>" helper start` becomes `"<genefoxw.exe>" helper start`. Only
+# a value this installer wrote for this prefix is touched; no value, or anyone else's, is left.
+function Update-HelperRunEntry {
+    $entry = Get-HelperRunEntry
+    if ($null -eq $entry) { return }
+    $ours = @("`"$(Get-GenefoxExe)`" helper start", "`"$(Get-GenefoxwExe)`" helper start")
+    if (-not ($ours | Where-Object { $_ -ieq $entry })) { return }
+    $wanted = Get-HelperRunCommand
+    if ($entry -ceq $wanted) { return }
+    Set-HelperRunEntry
+    if ($wanted -like '*genefoxw.exe*') { Say 'the per-user helper now starts at sign-in with no window (genefoxw.exe)' }
 }
 
 function Remove-HelperRunEntry {
@@ -766,12 +795,12 @@ try {
     } else {
         Install-GeneFoxCli $release $work
         if ($Helper) { Install-HelperUser $configuration }
-        elseif (-not $HelperHardened) { Move-LegacyUserHelper }
+        elseif (-not $HelperHardened) { Move-LegacyUserHelper; Update-HelperRunEntry }
         if ($HelperHardened) {
-            # One helper per account, the one chosen (review (b)). The service is installed first;
+            # One helper per account, the one chosen. The service is installed first;
             # only once it is (the UAC prompt accepted, the step finished) is a per-user helper
             # retired, signed out and removed, so declining the prompt leaves the user with the
-            # helper they had (wgd2.11 follow-up).
+            # helper they had.
             Invoke-HelperStep 'install' $release
             if ((Test-Path -LiteralPath (Get-LegacyHelperExe) -PathType Leaf) -or $null -ne (Get-HelperRunEntry)) {
                 Say 'the service is installed; retiring this account''s per-user helper'

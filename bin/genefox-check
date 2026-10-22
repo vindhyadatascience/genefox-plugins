@@ -98,5 +98,5 @@ else
         exit 0
     fi
 fi
-printf '%s\n' 'genefox doctor failed: check GENEFOX_RESOURCES and GENEFOX_OUTPUT_DIR; run genefox-check for diagnostics or reinstall from https://genefox.app/docs/install/' >&2
+printf '%s\n' 'genefox doctor failed: check GENEFOX_RESOURCES and GENEFOX_OUTPUT_DIR; run genefox-check for diagnostics or reinstall the GeneFox CLI (see the GeneFox documentation)' >&2
 exit 1

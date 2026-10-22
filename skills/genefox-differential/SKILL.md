@@ -23,6 +23,7 @@ here does not load its instructions.
 | --- | --- | --- |
 | Which genes in a panel differ between two groups | `tcga_differential_expression` | `project`, `genes` or `preset`, `mode` (tumor_vs_normal, expression_high_low with `split_gene`, subgroup with `factor`/`group1`/`group2`, mutation_status with `split_gene`), `q_cutoff`, `log2fc_cutoff` |
 | A heatmap of a gene panel | `tcga_heatmap` | `project`, `genes` or `preset`, `z_normalize`, `cluster_rows`, `cluster_columns`, `annotations`, `mutation_genes` |
+| A heatmap of a comparison's top up and down genes | `tcga_heatmap` | `project`, `from_differential_expression` (the `tcga_differential_expression` arguments: `mode`, `genes`/`preset`, `factor`/`group1`/`group2`, `split_gene`, …), `top_n` (default 25 each way) |
 | Genome-wide co-expression with one gene | `tcga_top_correlates` | `project`, `gene`, `limit` |
 | Score a gene set | `tcga_gene_signature` | `project`, `genes` or `preset`, `method`, `figure_kind` (distribution, grouped, survival), `stratify` |
 | Enrich a supplied complete gene-level DE table | `imported_de_enrichment` | `table` (CSV/TSV text), `source`, `comparison`, `complete_universe=true`; `foreground_size` 1–200; PDF, HTML and CSV default on |
@@ -70,6 +71,13 @@ here does not load its instructions.
   a correlation is not an interaction or a regulatory relationship.
 - Heatmaps above the host's clustering limit order by principal component instead of
   clustering; the notice says which. Repeat it.
+- A `from_differential_expression` heatmap draws the top `top_n` genes each way, ranked by
+  BH q, then |effect|, then symbol, over the comparison's own tested samples with a
+  `DE group` strip first (tumor vs GTEx draws the cohort's own samples instead; say so).
+  Report `data.from_differential_expression` and every `method_hints` entry: genes above
+  the q cutoff are the panel's strongest, not significant hits; unequal up/down counts,
+  unranked genes (no adjusted p or untested), a tie at the cut and repeated symbols are
+  disclosed, never hidden. Its saved view keeps the genes only.
 - Use `list_signature_presets` for exact preset names, gene counts and sources, and name
   the scoring `method` when reporting a signature.
 - Complete gene coverage does not guarantee that Z scoring is defined. A

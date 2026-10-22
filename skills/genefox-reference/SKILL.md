@@ -50,7 +50,7 @@ here does not load its instructions.
   Never sum overlapping studies as unique patients. Missing mutation profiles and zero gene-assayed
   cohorts are unavailable frequencies. If several mutation profiles exist, use the refusal's exact
   options to ask for a choice; do not substitute the first profile.
-- The cross-study tool defaults to one multipart branded PDF, matching HTML and complete CSV.
+- The cross-study tool writes one multipart branded PDF, matching HTML and complete CSV only when asked (`pdf`, `html`, `csv`; each off by default).
   Honor explicit format preferences using `pdf`, `html` and `csv`; report any missing output-directory,
   font, figure-size or write capability disclosed in the result. Every selected study remains in the
   complete table, including those omitted from a chart because a value is unavailable.

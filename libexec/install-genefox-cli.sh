@@ -1,11 +1,11 @@
 #!/bin/bash
-# Install the genefox command-line tool into ~/.local (RNABrowser-o47.4).
+# Install the genefox command-line tool into ~/.local.
 #
 #   curl -fsSL <release base>/install.sh | bash
 #   bash install-genefox-cli.sh [--prefix DIR] [--version X.Y.Z] [--base URL] [--helper]
 #   bash install-genefox-cli.sh --uninstall-helper [--prefix DIR]
 #
-# Linux and WSL, --helper (RNABrowser-wgd2.12, the default helper): the per-user account helper,
+# Linux and WSL, --helper (the default helper): the per-user account helper,
 # with no sudo and refused as root. genefox is installed as usual, then `genefox helper setup`
 # (this account's 0700 folder, $XDG_STATE_HOME/genefox-helper, and its 0600 config.json), then a
 # systemd --user unit, ~/.config/systemd/user/genefox-helper.service (`genefox helper run`,
@@ -15,14 +15,14 @@
 # --uninstall-helper signs it out (`unlink --per-user`), stops it, removes its folder and its
 # unit; genefox stays.
 #
-# macOS, --helper (RNABrowser-3j57): also installs the standalone account helper for Macs
+# macOS, --helper: also installs the standalone account helper for Macs
 # without the GeneFox app. After the checks below it verifies bin/genefox-helper's signature
 # against the helper's pinned requirement (`codesign --verify --strict`, `--test-requirement`),
 # installs its signed bundle under <prefix>/libexec and a launcher in bin, then runs `genefox-helper install --user`, which
 # writes ~/Library/LaunchAgents/com.vds.GeneFox.helper.plist and bootstraps it into
 # gui/<uid>. No sudo. The prefix is the user's, so these checks catch accidents; the
-# boundary is the provisioned keychain access group, which a swapped binary cannot claim
-# (docs/MacHelperThreatModel.md). Homebrew's formula runs the same path (no `brew services`).
+# boundary is the provisioned keychain access group, which a swapped binary cannot claim.
+# Homebrew's formula runs the same path (no `brew services`).
 # --uninstall-helper runs `genefox-helper uninstall --user` (keychain items, agent, folder)
 # and removes the binary.
 #
@@ -36,11 +36,11 @@
 #      and exactly this version, so an old, genuinely signed manifest cannot be replayed.
 #   3. Downloads this platform's archive and checks its SHA-256 and size against the
 #      verified manifest.
-#   4. Unpacks it and installs the o47.1 layout under the prefix:
+#   4. Unpacks it and installs the release layout under the prefix:
 #        <prefix>/bin/genefox, bin/genefox.commit
 #        <prefix>/share/genefox/Resources, share/genefox/GeneFoxCLI-ThirdParty-NOTICE.txt
 #      replacing a previous genefox install there and nothing else (including the
-#      bin/locus_genefox.{bundle,resources} an older release carried; RNABrowser-lod8).
+#      bin/locus_genefox.{bundle,resources} an older release carried).
 #   5. Runs `genefox --version`.
 #
 # Signature verification uses `minisign` when it is installed, and otherwise OpenSSL 3's
@@ -51,8 +51,7 @@
 # quarantine flag, so Gatekeeper does not assess it; the checks above are what protect this
 # path. Bash 3.2 compatible (macOS /bin/bash).
 #
-# Linux, the optional hardened account helper service (RNABrowser-rpwx,
-# docs/LinuxHelperService2026-10.md; --helper before wgd2.12):
+# Linux, the optional hardened account helper service (--helper in earlier releases):
 #
 #   sudo bash install-genefox-cli.sh --helper-hardened [--helper-project ID --helper-api-key KEY]
 #   sudo bash install-genefox-cli.sh --uninstall-helper-hardened
@@ -62,7 +61,7 @@
 # /var/lib/genefox-helper-staging (root, 0700), with only /usr/bin/minisign or /usr/bin/openssl,
 # never one from the invoking user's PATH. It then installs the release's genefox as
 # /usr/local/lib/genefox-helper/genefox (root, 0755), which the service runs as `genefox helper
-# service` (RNABrowser-lod8 part 2), and /usr/local/bin/genefox-helper, a one-line alias for
+# service`, and /usr/local/bin/genefox-helper, a one-line alias for
 # `genefox helper` kept for one release; creates the genefox-helper system user, and writes the
 # unit, tmpfiles.d, the polkit
 # action and /etc/genefox-helper/{clients,config.json}; `clients` admits the sudo caller's
@@ -71,16 +70,15 @@
 set -euo pipefail
 
 # ---------------------------------------------------------------------------------------
-# Pinned by the release (see docs/CLIReleasePipeline.md). Both EMPTY until Jared generates
-# GeneFox's minisign key and the bucket convention is confirmed with timetracking; until
-# then this script refuses to run rather than trust anything.
+# Pinned by the release. An empty value makes this script refuse to run rather than trust
+# anything.
 #
 # GENEFOX_CLI_PUBKEY is the second line of the minisign .pub file (base64). The release
 # pipeline refuses to sign with any key whose public half differs from this line.
 GENEFOX_CLI_PUBKEY="RWTc+F0bd3qlNlApONI2qRpbBAcrDfUhxdVUrsoaVYGdkaHjUWAB75BL"
 # The public base the release is served from: <bucket URL>/<prefix>, no trailing slash.
 GENEFOX_CLI_BASE_URL="https://storage.googleapis.com/vds-genefox-releases/genefox-cli"
-# The account helper's backend (RNABrowser-rpwx), as install-genefox-cli.ps1 pins it: the
+# The account helper's backend, as install-genefox-cli.ps1 pins it: the
 # vds-genefox Firebase project and its web API key, public client identifiers, never secrets.
 # --helper-project and --helper-api-key override them.
 GENEFOX_HELPER_PROJECT="vds-genefox"
@@ -94,10 +92,10 @@ base="$GENEFOX_CLI_BASE_URL"
 pubkey_file=""
 helper=no
 uninstall_helper=no
-# The released helper's designated requirement (Sources/GeneFoxHelperProtocol/MacHelperIdentity.swift).
+# The released helper's designated requirement.
 GENEFOX_HELPER_REQUIREMENT='anchor apple generic and identifier "com.vds.GeneFox.helper" and certificate leaf[subject.OU] = "6NXG8V2R8W"'
 helper_action=""
-# Linux and WSL: the per-user helper (--helper, --uninstall-helper; RNABrowser-wgd2.12).
+# Linux and WSL: the per-user helper (--helper, --uninstall-helper).
 user_helper=""
 helper_project=""
 helper_api_key=""
@@ -184,7 +182,7 @@ if [ "$uninstall_helper" = yes ]; then
     exit $status
 fi
 
-# ---- the helper step's preconditions (RNABrowser-rpwx) ---------------------------------
+# ---- the helper step's preconditions ---------------------------------
 # Decided before anything is read or downloaded: the platform, root, the sudo caller, and
 # a PATH of the system's own folders only.
 MINISIGN=""
@@ -221,9 +219,9 @@ else
     OPENSSL="$(command -v openssl 2>/dev/null || true)"
 fi
 
-# ---- the account helper service (Linux, RNABrowser-rpwx) ------------------------------
+# ---- the account helper service (Linux) ------------------------------
 HELPER_ACCOUNT="genefox-helper"
-# The service's own root-owned copy of genefox (RNABrowser-lod8 part 2: the helper is `genefox
+# The service's own root-owned copy of genefox (the helper is `genefox
 # helper`), and the `genefox-helper` alias for it, kept one release for scripts that name it.
 HELPER_PROGRAM_DIR="/usr/local/lib/genefox-helper"
 HELPER_PROGRAM="$HELPER_PROGRAM_DIR/genefox"
@@ -258,7 +256,7 @@ helper_put() {
 
 helper_unit() {
     cat <<EOF
-# Written by install-genefox-cli.sh --helper (RNABrowser-rpwx). Removed by --uninstall-helper.
+# Written by install-genefox-cli.sh --helper. Removed by --uninstall-helper.
 [Unit]
 Description=GeneFox account helper
 After=network-online.target
@@ -300,22 +298,24 @@ EOF
 # users can reach them by path, and no one else can create, list or replace anything in it.
 helper_tmpfiles() {
     cat <<EOF
-# Written by install-genefox-cli.sh --helper (RNABrowser-rpwx).
+# Written by install-genefox-cli.sh --helper.
 d $HELPER_RUN 1771 root $HELPER_ACCOUNT -
 d $HELPER_STATE 0700 $HELPER_ACCOUNT $HELPER_ACCOUNT -
 EOF
 }
 
-# The presence confirmation (sila's rule on Linux): the person's own password, asked by their
+# The presence confirmation (the Linux rule): the person's own password, asked by their
 # polkit agent, and only in an active local session. allow_any (remote sessions, SSH) and
 # allow_inactive are "no", so with no interactive session the answer is no. The owner
 # annotation lets the service, and only it, check another user's process for this action.
+# No "--" inside the XML comment: it is not well-formed XML, and polkitd drops the whole file
+# ("parse error: not well-formed"), so the action is unknown and every link is refused
 helper_polkit() {
     cat <<EOF
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
  "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
-<!-- Written by install-genefox-cli.sh --helper (RNABrowser-rpwx). -->
+<!-- Written by install-genefox-cli.sh, the hardened helper install. -->
 <policyconfig>
   <vendor>GeneFox</vendor>
   <action id="app.genefox.helper.confirm">
@@ -349,8 +349,8 @@ helper_clients() {
 helper_alias() {
     cat <<EOF
 #!/bin/sh
-# Written by install-genefox-cli.sh --helper. genefox-helper is \`genefox helper\` (RNABrowser-lod8
-# part 2); this alias is kept for one release. Removed by --uninstall-helper.
+# Written by install-genefox-cli.sh --helper. genefox-helper is \`genefox helper\`;
+# this alias is kept for one release. Removed by --uninstall-helper.
 exec $HELPER_PROGRAM helper "\$@"
 EOF
 }
@@ -439,7 +439,7 @@ if [ "$helper_action" = uninstall ]; then
     exit 0
 fi
 
-# ---- the per-user Linux helper (RNABrowser-wgd2.12) ----------------------------------------
+# ---- the per-user Linux helper ----------------------------------------
 # Tests only: --helper-dry-run-root DIR puts the unit under DIR and runs nothing (each command is
 # said instead).
 user_root="${helper_dry_root%/}"
@@ -462,7 +462,7 @@ user_systemd() {
 # in the helper's 0600 config.json).
 user_unit() {
     cat <<EOF
-# Written by install-genefox-cli.sh --helper (RNABrowser-wgd2.12). Removed by --uninstall-helper.
+# Written by install-genefox-cli.sh --helper. Removed by --uninstall-helper.
 [Unit]
 Description=GeneFox account helper (per-user)
 
@@ -523,7 +523,7 @@ esac
 # ---- platform -------------------------------------------------------------------------
 case "$(uname -s)" in
     # platform: the archive's name; id: the manifest's artefact id (GOOS-GOARCH, as
-    # timetracking's release index names them; a universal macOS build has no arch).
+    # the release index names them; a universal macOS build has no arch).
     Darwin) platform="macos-universal"; id="darwin-universal"; ext="zip" ;;
     Linux)
         case "$(uname -m)" in
@@ -707,7 +707,7 @@ for item in "$src/bin/"*; do
 done
 chmod 755 "$prefix/bin/genefox"
 
-# ---- 4a. the per-user Linux helper (--helper; RNABrowser-wgd2.12) -----------------------------
+# ---- 4a. the per-user Linux helper (--helper) -----------------------------
 if [ "$user_helper" = install ]; then
     g="$prefix/bin/genefox"
     [ -n "$helper_project" ] || helper_project="$GENEFOX_HELPER_PROJECT"
@@ -742,7 +742,7 @@ if [ "$user_helper" = install ]; then
     say "next: $g helper link"
 elif [ -f "$user_unit_dir/$USER_UNIT" ]; then
     # An update: a per-user helper run by its unit is restarted, so it runs the new genefox
-    # (wgd2.12). One started by hand keeps running the old one until `genefox helper stop` and
+    # One started by hand keeps running the old one until `genefox helper stop` and
     # `start`.
     user_systemd && { user_run systemctl --user restart "$USER_UNIT" || true; say "restarted the per-user helper"; }
 fi

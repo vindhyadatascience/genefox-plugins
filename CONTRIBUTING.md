@@ -2,7 +2,7 @@
 
 Please file issues and pull requests at https://github.com/vindhyadatascience/genefox-plugins.
 
-This repository is the public distribution of the GeneFox plugins package.
+This repository is the public distribution of GeneFox agent plugin.
 Development and cross-platform runtime verification are coordinated in GeneFox's
 private development repository. Maintainers bring reviewed public contributions
 back to that source and regenerate the public snapshot; edits are not overwritten

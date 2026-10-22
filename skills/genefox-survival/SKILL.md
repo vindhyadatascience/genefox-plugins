@@ -10,6 +10,8 @@ description: Survival and prognosis in TCGA/GDC cohorts or a GEO series — does
 Before choosing an analysis, normalization, test or QC exclusion, read the shared
 [method-choice reference](../genefox-reporting/references/method-choice.md). Follow
 its assay, inference and disclosure rules; a link here does not load the file.
+Rule M20 governs survival: fix the cut point and endpoint before seeing outcomes, report
+every split tried, and carry the returned proportional-hazards diagnostic with any HR.
 
 Before presenting results, load the shared `genefox-reporting` skill through the host's
 skill loader (using its installed plugin prefix when required), or read
