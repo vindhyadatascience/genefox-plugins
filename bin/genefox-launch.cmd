@@ -9,6 +9,9 @@ setlocal
 rem Clients with no plugin data directory (Codex, OpenCode without the variable) get one
 rem stable, user-visible folder; Claude Code sets its own.
 if not defined GENEFOX_OUTPUT_DIR if defined USERPROFILE set "GENEFOX_OUTPUT_DIR=%USERPROFILE%\GeneFox\agent-output"
+rem Which plugin launched genefox: on first use it registers its own account helper under this
+rem plugin. It grants nothing; linking still needs the person.
+set "GENEFOX_PLUGIN_ROOT=%~dp0.."
 set "genefox_executable="
 if defined GENEFOX_BIN if exist "%GENEFOX_BIN%" if not exist "%GENEFOX_BIN%\*" set "genefox_executable=%GENEFOX_BIN%"
 if not defined genefox_executable for /f "delims=" %%G in ('where genefox.exe 2^>nul') do if not defined genefox_executable set "genefox_executable=%%G"

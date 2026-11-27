@@ -12,7 +12,9 @@
       "env_vars": [
         "GENEFOX_BIN",
         "GENEFOX_RESOURCES",
-        "GENEFOX_OUTPUT_DIR"
+        "GENEFOX_OUTPUT_DIR",
+        "XDG_RUNTIME_DIR",
+        "XDG_STATE_HOME"
       ]
     }
   }

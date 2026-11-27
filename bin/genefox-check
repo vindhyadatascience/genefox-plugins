@@ -19,8 +19,8 @@ if ! genefox_executable=$(genefox_locate); then
     exit 1
 fi
 genefox_prepare_environment "$genefox_executable"
-# Match MCPStdioServer.serverVersion: this plugin requires the 1.1.0 tool surface.
-genefox_minimum_version=1.1.0
+# Minimum supported CLI release for this plugin.
+genefox_minimum_version=1.1.2
 # Current CLI versions answer without resources, models or an MCP startup. The old
 # startup-line fallback keeps the minimum check usable with CLIs lacking --version.
 genefox_reported=$("$genefox_executable" --version 2>/dev/null)
@@ -84,7 +84,7 @@ elif [ "$genefox_version_status" -ne 0 ]; then
 fi
 if [ "$genefox_quiet" = false ]; then
     printf 'genefox: %s (%s)\n' "$genefox_executable" "$genefox_version"
-    if genefox_is_app_helper "$genefox_executable"; then
+    if genefox_is_sandboxed_app_helper "$genefox_executable"; then
         printf 'GeneFox app helper (sandboxed): output in %s; it cannot read the working directory\n' \
             "$(genefox_app_output_dir)"
     fi
@@ -98,5 +98,5 @@ else
         exit 0
     fi
 fi
-printf '%s\n' 'genefox doctor failed: check GENEFOX_RESOURCES and GENEFOX_OUTPUT_DIR; run genefox-check for diagnostics or reinstall the GeneFox CLI (see the GeneFox documentation)' >&2
+printf '%s\n' 'genefox doctor failed: check GENEFOX_RESOURCES and GENEFOX_OUTPUT_DIR; run genefox-check for diagnostics or reinstall the GeneFox CLI (https://genefox.app/docs/install/)' >&2
 exit 1

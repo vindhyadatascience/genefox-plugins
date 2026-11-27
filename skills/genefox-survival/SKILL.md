@@ -1,6 +1,6 @@
 ---
 name: genefox-survival
-description: Survival and prognosis in TCGA/GDC cohorts or a GEO series — does high or low expression, a mutation, stage or age group go with worse overall survival (Kaplan-Meier, log-rank, hazard ratio), and in which cancers a gene tracks survival. Use for "does high MYC mean worse survival in TCGA liver cancer?"
+description: Survival and prognosis in TCGA/GDC cohorts or a GEO series — does high or low expression, a mutation, stage or age group go with worse overall survival (Kaplan-Meier, log-rank, hazard ratio), and in which cancers a gene tracks survival. Use for "does high MYC mean worse survival in TCGA liver cancer?" Before presenting results, load genefox-reporting.
 ---
 
 # Survival with GeneFox
@@ -12,9 +12,14 @@ Before choosing an analysis, normalization, test or QC exclusion, read the share
 its assay, inference and disclosure rules; a link here does not load the file.
 Rule M20 governs survival: fix the cut point and endpoint before seeing outcomes, report
 every split tried, and carry the returned proportional-hazards diagnostic with any HR.
+Rule M32 governs the source: TCGA OS reads TCGA-CDR by default (`os_source: tcga_cdr`), the
+2018 freeze DSS, PFI and DFI also come from; `os_source: gdc_clinical` reads current GDC
+follow-up and returns `survival_endpoint_freeze`, so never compare its curves with the other
+endpoints as one dataset. Non-TCGA projects always read GDC clinical OS. `tcga_gene_signature`
+and `tcga_expression`'s survival report take the same `os_source`.
 
 Before presenting results, load the shared `genefox-reporting` skill through the host's
-skill loader (using its installed plugin prefix when required), or read
+skill loader (in Claude Code: `genefox:genefox-reporting`), or read
 [its SKILL.md](../genefox-reporting/SKILL.md) relative to this installed skill.
 Follow that loaded guidance for the findings and report delivery; merely naming it
 here does not load its instructions.
@@ -26,6 +31,7 @@ here does not load its instructions.
 | One cohort, whole-cohort curve | `tcga_survival` | `project`, `outcome` (OS, DSS, PFI, DFI); no gene |
 | One cohort, split by a gene | `tcga_survival` | `gene`, `stratify: expression`, `split_scheme` (median, tertiles, quartiles), `split_comparison` (extremes, all); `split_on` cnv or methylation for those tracks |
 | One cohort, by mutation or a clinical variable | `tcga_survival` | `stratify` (mutation, stage, sex_at_birth, age_group, …) |
+| One cohort, by a derived variable (age bins, merged stages) | `tcga_survival` | `stratify_derived` (as on `tcga_expression`); fix the thresholds first (`derived_threshold_split`) |
 | One gene in every pan-cancer cohort | `tcga_pan_cancer_survival` | `gene`; `cohort` for one cohort's curve |
 | A gene set's score | `tcga_gene_signature` | `project`, `genes` or `preset`, `method`, `figure_kind: survival`, `outcome` |
 | A GEO series with survival metadata | `geo_survival` | `accession`, then `time_key`, `event_key`, `event_values`, `time_unit`; optional `gene` or `probe` with `split_by_expression` |

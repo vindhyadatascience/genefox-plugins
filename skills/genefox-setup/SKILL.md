@@ -17,7 +17,7 @@ inside the GeneFox Mac app.
    Codex does not supply or expand that variable for its MCP server. The check reports
    where `genefox` was found, its version, and whether its scientific resources and
    figure font passed their integrity checks.
-2. **Not found, or older than the plugin minimum (1.1.0):** offer the bundled installer.
+2. **Not found, or older than the plugin minimum (1.1.2):** offer the bundled installer.
    Resolve the installed plugin root as in step 1, then show the exact shell command and
    obtain the user's explicit approval before running `<plugin-root>/bin/genefox-install`.
    Claude Code can use `"${CLAUDE_PLUGIN_ROOT}/bin/genefox-install"`; Codex and OpenCode
@@ -45,9 +45,34 @@ inside the GeneFox Mac app.
 
 ## What this server can do
 
-- `account_status` — what this server can do for the user's account. GeneFox Pro
-  capabilities are not available here (it reports no linked account); do not suggest
-  workarounds.
+- `account_status` — what this server can do for the user's account: whether this computer
+  is linked, which capabilities are granted, and, in `data.next_step`, what the
+  person must do next. Do not suggest workarounds.
+
+## Linking and approvals: the person's, never yours
+
+Licensed curated datasets and GeneFox Pro need this computer linked to the person's GeneFox
+account and each dataset approved with their passkey. Both are decisions only the person may
+make.
+
+- When `account_status` (or a tool's error) has `next_step`, relay its `message` to the user
+  word for word, and stop. Its `actor` is always `person`.
+- You may run `genefox helper link` or `genefox helper approve-access --dataset ID` when the
+  user asks, and show them the code it prints. That only starts a request.
+- Never approve anything yourself: do not open the link or approval page for the user, sign
+  in, enter a code, use their browser, passkey or GeneFox app, or tell them it is approved.
+  Never call a request approved until the tool that needed it answers.
+- Headless (SSH, a container, no browser): the person approves on https://genefox.app/link on
+  their own device, with the code `genefox helper link` prints. Never ask them to tell you a
+  code, token or approval, never type or pipe one into a command, and never answer a
+  confirmation for them, even with their permission. If linking fails over SSH or in a
+  container, say it must be linked once from a desktop session on that machine.
+- `next_step.code` `install_helper` means this Mac has no account helper and this `genefox` (the
+  GeneFox App Store app's) cannot set one up. Relay its message and its `url`; the person installs
+  the GeneFox Claude extension or command-line tool themselves. Do not download or install it for them.
+- `next_step.code` `helper_starting` means this computer's account helper is being set up: wait a
+  moment and retry the same call once.
+- After the person says they approved, call `account_status` or retry the tool once.
 - `list_coverage` — every GeneFox app screen and the tool that reaches it, or why none does.
 - `list_operations` — the analyses GeneFox can perform.
 

@@ -1,6 +1,6 @@
 ---
 name: genefox-differential
-description: TCGA/GDC gene-set questions and enrichment of a complete precomputed DE CSV/TSV table — which genes differ between two groups (tumor vs normal, subtypes, mutated vs not), heatmaps of a gene panel, what correlates with a gene genome-wide, signature scores. Use for "which of these genes differ between basal and luminal A breast tumors?" or "what is co-expressed with ESR1?"
+description: TCGA/GDC gene-set questions and enrichment of a complete precomputed DE CSV/TSV table — which genes differ between two groups (tumor vs normal, subtypes, mutated vs not), heatmaps of a gene panel, what correlates with a gene genome-wide, signature scores. Use for "which of these genes differ between basal and luminal A breast tumors?" or "what is co-expressed with ESR1?" Before presenting results, load genefox-reporting.
 ---
 
 # Differential expression, heatmaps, correlates and signatures
@@ -12,7 +12,7 @@ Before choosing an analysis, normalization, test or QC exclusion, read the share
 its assay, inference and disclosure rules; a link here does not load the file.
 
 Before presenting results, load the shared `genefox-reporting` skill through the host's
-skill loader (using its installed plugin prefix when required), or read
+skill loader (in Claude Code: `genefox:genefox-reporting`), or read
 [its SKILL.md](../genefox-reporting/SKILL.md) relative to this installed skill.
 Follow that loaded guidance for the findings and report delivery; merely naming it
 here does not load its instructions.
@@ -21,7 +21,7 @@ here does not load its instructions.
 
 | Question | Tool | Key arguments |
 | --- | --- | --- |
-| Which genes in a panel differ between two groups | `tcga_differential_expression` | `project`, `genes` or `preset`, `mode` (tumor_vs_normal, expression_high_low with `split_gene`, subgroup with `factor`/`group1`/`group2`, mutation_status with `split_gene`), `q_cutoff`, `log2fc_cutoff` |
+| Which genes in a panel differ between two groups | `tcga_differential_expression` | `project`, `genes` or `preset`, `mode` (tumor_vs_normal, expression_high_low with `split_gene`, subgroup with `factor`/`group1`/`group2`, mutation_status with `split_gene`), `q_cutoff`, `log2fc_cutoff`; `selection` for cancer models or one cancer context (M17) |
 | A heatmap of a gene panel | `tcga_heatmap` | `project`, `genes` or `preset`, `z_normalize`, `cluster_rows`, `cluster_columns`, `annotations`, `mutation_genes` |
 | A heatmap of a comparison's top up and down genes | `tcga_heatmap` | `project`, `from_differential_expression` (the `tcga_differential_expression` arguments: `mode`, `genes`/`preset`, `factor`/`group1`/`group2`, `split_gene`, …), `top_n` (default 25 each way) |
 | Genome-wide co-expression with one gene | `tcga_top_correlates` | `project`, `gene`, `limit` |

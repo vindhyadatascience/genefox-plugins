@@ -168,9 +168,10 @@ interval assumes independent observations and within-level error assumptions, ha
 coverage guarantee and is unavailable at n<2. Repeated-subject dependence requires a suitable
 model; this descriptive renderer does not fit one. Nominal concentrations assigned to solvent
 controls are not inferred zero doses. A log axis must refuse retained nonpositive levels rather
-than dropping controls. Do not convert units or invent plot capabilities. If the server
-offers no numeric dose or time series tool, say so; never replot GeneFox data with another
-library.
+than dropping controls. Do not convert units or invent plot capabilities. Use
+`geo_numeric_series` with the exact `x_key` and `x_unit`; its `data.method_hints` code
+`numeric_series_descriptive` carries the per-level counts. If the server offers no numeric
+dose or time series tool, say so; never replot GeneFox data with another library.
 
 ### M15: Project cases, expression samples and eligible cohorts
 
@@ -302,9 +303,11 @@ recorded time and status columns: name them and the event values, and say the re
 on how the submitters recorded them. A Cox HR assumes proportional hazards: report the
 returned `survival.cox.ph_interpretation` beside it (every survival result carries it, under
 `data.survival`, or `data.cohorts[].survival` for pan-cancer), and describe crossing or
-converging curves rather than one constant effect. `data.method_hints` codes
-`survival_dichotomised_predictor`, `survival_extreme_groups`, `survival_endpoint_choice` and
-`survival_proportional_hazards` report what a result met.
+converging curves rather than one constant effect. A `stratify_derived` numeric threshold
+(age at index binned at the request's own cutoffs) is the same kind of split: fix the
+thresholds first and report every grouping tried. `data.method_hints` codes
+`survival_dichotomised_predictor`, `survival_extreme_groups`, `survival_endpoint_choice`,
+`survival_proportional_hazards` and `derived_threshold_split` report what a result met.
 
 ### M21: TCGA tumors against GTEx normals
 
@@ -328,6 +331,19 @@ grouped expression results refuse an independent-samples test when arms share pa
 Report the paired n and do not re-test the arms unpaired elsewhere, or present the paired
 result as a whole-cohort comparison. Adjacent tissue can carry tumor field effects, so it is
 not healthy tissue. `data.method_hints` code `adjacent_normal_paired_design` restates this.
+
+When the schema offers direct GDC paired tumor-normal, let the engine choose the tier:
+unpaired FPKM-UQ can use case values; paired tumor-normal needs each donor's aliquot files.
+A displayed `sample_inferred` label does not admit a sample-sensitive analysis. Admission
+requires a verified sample label — the pick a tier-2 aliquot confirmed, or an inferred pick
+the tier-2 download verified — with the actual sample named.
+Relay `gdc_sample_inferred_requires_verification`: show the tier-2 plan (files, size and
+time), obtain consent, then download to verify the pick. Never supply a confirmation ID
+without the person's acceptance, treat an inferred label as verified, or switch to Xena to
+answer the refused comparison. Report the measure, complete donor pairs, missing aliquots,
+exclusions and returned R 4.6.1 paired-test calibration; TPM and FPKM-UQ are never mixed.
+If the released schema does not offer these arguments, state that direct GDC pairing is
+unavailable in that release. Existing Xena reporting thresholds remain as returned.
 
 ### M23: Genome-wide correlates in bulk tumors
 
@@ -366,6 +382,142 @@ are refused (the exact p cannot reach 0.05). `data.method_hints` code
 `matched_donor_contrast` marks these results. If no tool's schema offers a donor-level
 matched comparison, say that the matched analysis is unavailable rather than approximating
 it with an unpaired or pooled comparison.
+
+### M26: ToxicoDB results are precomputed per-compound contrasts
+
+ToxicoDB's differential results (`toxicodb_analysis`) are ToxicoDB's own limma contrasts, one per
+compound x dataset x cell x dose x time against that dataset's controls. Quote their fold change,
+p-value and FDR as ToxicoDB's; do not recompute, re-adjust, average or pool them across datasets,
+cells, doses or times, and do not present them as a GeneFox test. Doses are categorical labels
+(Control, Low, Middle, High) whose concentrations differ by compound and dataset: never treat them
+as numeric levels, fit a dose-response, or compare one label across compounds. Every ToxicoDB
+dataset is in vitro liver material (primary human or rat hepatocytes in Open TG-GATEs and
+DrugMatrix, HepG2 and HepaRG cells in EMEXP2458); none is in vivo tissue, and a compound's in vivo
+class is a genotoxicity annotation, not a sample type. Gene ids are per species, so resolve a
+symbol with its species. `data.method_hints` code `toxicodb_precomputed_contrasts` marks these
+results. Name the dataset and cell of every number and cite ToxicoDB and the dataset's origin.
+
+### M27: Expression by mutation status
+
+"KRAS expression in KRAS-mutant against wild-type tumors" is `tcga_expression` with
+`stratify: "mutation"` and `mutation_gene` naming the gene whose mutation status splits the
+cohort; it may differ from the expressed `gene` ("TP53 expression in KRAS-mutant tumors").
+Mutation status comes from the cohort's GDC non-silent somatic calls for that gene, so it
+needs mutation calls for the cohort: a cohort with none is refused, never drawn as one group.
+A case with no call counts as wild type, including cases whose tumors were not sequenced for
+mutations, so call the comparison "with" against "without a non-silent call", not confirmed
+wild type. Name both genes, report the mutant and wild-type n beside every number, and flag
+a small mutant group (M24): a non-significant p from a handful of mutants is not evidence of
+no difference. Mutant and wild-type tumors also differ in subtype, purity and other drivers,
+so describe an association, not the mutation's effect. `data.method_hints` code
+`mutation_status_split` marks these results.
+
+### M28: HPA RNA and protein measures are separate evidence
+
+Human Protein Atlas consensus tissue RNA nTPM, single-cell RNA nCPM and protein
+tissue instrument intensities are different measures. Never pool, difference or
+rank them together on one numeric scale. `hpa_gene` returns the deterministic
+`method_hints` code `hpa_measure_scales` with the actual vector counts and citation.
+Protein intensities cover specific/enhanced tissues only; an absent entry is not
+zero. IHC reliability grades antibody evidence separately, not abundance: retain
+the grade and disclose uncertain or missing evidence. HPA's prognostic labels and
+exact p-value strings are source-reported, not recomputed survival statistics;
+do not override a classification by thresholding its p-value. Preserve the returned
+HPA citation and versioned source URL. No figure or export is produced by this tool.
+
+### M29: Dose-response results
+
+A dose-response result is a fitted curve or a screen value on one response scale. Never pool or
+convert scales: a series, or the lines of a comparison, that mixes response scales (viability
+percent, fraction, inhibition, raw signal) or concentration units is refused, and
+`data.method_hints` code `dose_mixed_response_scales` says so. Name the scales it lists and
+compare each separately; log10 IC50 can still be compared across scales where AUC cannot.
+A table that carries both the source's published values and a refit of the measurements
+(`dose_published_vs_refit`) has two different fitting methods and windows: state which source
+every number comes from, never average, merge or pool them, and do not read a refit-versus-
+published difference as biology. A series with fewer than 5 usable points or 4 distinct doses,
+or a curve that does not converge, is not fitted (`dose_too_few_points`): those lines have no
+refit value and are left out, so report how many, and never fill them in. Amax (`measure=amax`) is
+the fitted effect at the highest tested dose: 100 minus viability, or percent inhibition as given.
+Where a fit row publishes no tested range (`testedConcHigh`; the AUC window is not one) and there is no refit window, it is the fitted
+high-dose asymptote's, flagged "fitted; tested range not published" by `dose_amax_fitted_bottom` and in the table's Amax note: name those lines, never call them an in-range effect or rank them
+unmarked beside lines read at the top dose. Amax shares AUC's one-scale rule, so a percent-
+viability table and a DMSO-centred response table are never compared on one axis. The compound x line heatmap (`view=heatmap`) shows the `top` most
+informative compounds (by spread across lines or by median effect, never all of a large screen: say which
+and how many of how many) with the lines grouped (`column`, and `levels=[...]` for those values, as one group, against all other lines).
+A cell with no IC50 inside the tested range is NOT REACHED, a right-censored value that is hatched on
+the figure and flagged by `dose_not_reached`; it is not a missing cell (gray, not tested) and not an
+IC50 of the highest dose. Report the count of not-reached and not-tested cells beside every result, do
+not average, rank or correlate them as measured values, and do not call such a compound inactive
+without its Amax and curve. `style=dots` draws the same matrix as dots: the colour is the log10 IC50 and the
+size is Amax (area, % effect), flagged by `dose_dot_size`. Size is the strength of an effect, never
+significance, confidence or n: do not call a large dot a significant one. A hollow dot's Amax is the
+fitted asymptote (tested range not published) and an outlined dot is not reached (no colour, still sized
+by its Amax): report both counts (`dots_fitted_asymptote`, `dots_not_reached`), and never rank hollow
+dots against dots read at the top dose unmarked. A single-dose value
+is the source's own number at one concentration, never fitted and not an IC50 or AUC
+(`single_dose_value_kinds`): its kind and normalization differ between screens, so compare
+within one screen only, name the kind with every value, and read a bridge to the AUC as a rank
+association. Lines can be grouped by a gene (`group_by=expression` with `gene`: high vs low at the
+median, `split=tertiles` for thirds; `group_by=mutation`: mutant vs wild-type from the package's
+variant table, lines the table never names left out as not assayed): name the gene, the cut and each
+group's n, and say the cut is the median of the lines compared, not a clinical threshold. The
+biomarker scan (`view=biomarkers`) tests one compound against every gene (Spearman for expression,
+Wilcoxon mutant vs wild-type for mutation) or, with `direction=gene`, one gene against every compound,
+with Benjamini-Hochberg across that family (`dose_biomarker_scan`). It runs thousands of tests on the
+same few lines: report q, not p, give each hit's n (at least 6 lines for a correlation, 3 per group
+for a mutation, else not tested), call hits leads to confirm in more lines rather than findings, never
+read no hit as no association at low n, and name the lines' subtypes because expression and mutation
+follow lineage. Never run every compound against every gene. Report each group's n and the
+Benjamini-Hochberg threshold beside every comparison, and quote the credit the result returns for
+its tables.
+
+### M30: GEO search terms, miRNA names and sample metadata
+
+Search GEO with the question's key terms, its organism and smart search, never with the
+question itself: GEO ANDs every word of a query, so a pasted sentence ("Which datasets have
+serum miRNA from Alzheimer's patients?") finds nothing. `geo_finder_plan` returns that search
+(`suggested_calls`: key terms, `organism` from the question, `smart_search: true`); refine it,
+and widen to `organism: "any"` only when the question names no organism. A miRNA platform names
+its rows by mature miRNA (GPL21263: `MIMAT0024615` = `hsa-miR-6131`). `geo_series_expression`
+resolves `hsa-miR-6131`, `miR-6131` and the HGNC gene `MIR6131` to that row; a gene whose miRNA
+has two arms (`MIR21`: `hsa-miR-21-5p`, `hsa-miR-21-3p`) is ambiguous, so name the arm. The
+sample table of `geo_dataset_details` is a page of 200: read `samples_page.total` and page with
+`sample_offset` before describing all samples; quote `pubmed_ids`, `platforms` and the
+SuperSeries/SubSeries relations it returns rather than inferring them. For a survey across series,
+`geo_collection_summary` fields mode gives each grouping value's sample count (`value_counts`, at
+most 12 values) and the samples' `source_name` (serum, plasma): report per-series counts as
+returned, and do not read a subject-key field as an identity unless
+`subject_identifier_characteristics` lists it (a value such as "MCI,9" is withheld and listed under
+`unusable_subject_identifier_characteristics`).
+
+### M31: GDC project counts are not the analysable n
+
+`gdc_project_summary` reports a GDC project's cases, its open and controlled files, and the
+open RNA cohort: the cases with at least one open STAR - Counts gene-expression file. These are
+different units. Files are per RNA sample, so a case can have several (MMRF-COMMPASS: 859 open
+files from 787 of 995 cases); controlled files need dbGaP authorization and are counted, never read.
+For an expression analysis, quote the open RNA cohort's case count as n and its clinical
+completeness (`clinical[].open_rna_cases`), not the whole project's: ISS stage is known for 967
+MMRF cases but 766 of the RNA cohort. A field counts for a case when present and not unknown or
+not reported. Quote cases and files separately and name the GDC data release.
+`data.method_hints` code `gdc_open_subset` marks these results.
+
+### M32: One source per comparison
+
+The same TCGA data reaches GeneFox from several sources; pick the default unless the question
+needs another, and never mix sources inside one comparison. Defaults: expression from UCSC Xena
+(per-sample log2(TPM+1), normals included); survival endpoints from TCGA-CDR (Liu et al., Cell
+2018), so OS, DSS, PFI and DFI share the 2018 freeze (`tcga_survival os_source=tcga_cdr`, the
+default; `gdc_clinical` reads current GDC follow-up as an explicit choice, and every non-TCGA
+project reads GDC clinical OS); mutations from GDC's current calls; copy number from the GDC
+GISTIC score. Use a cBioPortal TCGA study only to reproduce published PanCanAtlas results or for
+MutSig, structural variants, TMB and treatments. The hints say what never mixes, word for word:
+`source_measure_mix` (log2(TPM+1), FPKM-UQ and RSEM are different measures), `source_unit_mix`
+(Xena counts samples, direct GDC counts cases), `survival_endpoint_freeze` (GDC OS against
+TCGA-CDR DSS/PFI/DFI), `cbio_tcga_snapshot` (a cBioPortal TCGA study is a fixed snapshot),
+`cna_scale_mix` (GDC GISTIC −1 to 1 against cBioPortal −2 to 2) and `genome_build_mix` (hg19
+against hg38: match variants by gene and protein change). Name the source with every number.
 
 ## Reporting and upkeep
 

@@ -22,8 +22,9 @@ for genefox_argument in "$@"; do
             --base|--base=*|--pubkey-file|--pubkey-file=*)
                 printf '%s\n' "genefox install: the plugin installs only the pinned GeneFox release, verified with its pinned key. To use a mirror or another key, run install-genefox-cli.sh yourself from a terminal." >&2
                 exit 2 ;;
-            # The account helper is never set up from the plugin, which is a per-user install the
-            # user approved for the CLI alone.
+            # The plugin never registers the account helper here: on macOS it stages the release's
+            # verified helper bundle, which the plugin's genefox registers on first use.
+            # Helper options are for the terminal installer.
             --helper|--uninstall-helper|--helper-hardened|--uninstall-helper-hardened|--helper-project|--helper-api-key|--helper-dry-run-root|--helper*)
                 printf '%s\n' "genefox install: the plugin installs the command-line tools for your account only. Set up the account helper yourself from a terminal: \`bash install-genefox-cli.sh --helper\` for your account, or on Linux the system service, which needs administrator rights: \`sudo bash install-genefox-cli.sh --helper-hardened\` (--uninstall-helper or --uninstall-helper-hardened to remove)." >&2
                 exit 2 ;;

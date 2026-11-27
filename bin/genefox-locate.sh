@@ -14,7 +14,7 @@ genefox_locate() {
     # install-genefox-cli.ps1's default, the same place genefox-launch.cmd looks.
     for genefox_path in "${HOME:-}/.local/bin/genefox" \
         ${LOCALAPPDATA:+"$LOCALAPPDATA/Programs/GeneFox/bin/genefox.exe"} \
-        '/Applications/GeneFox.app/Contents/Helpers/genefox' \
+        "${GENEFOX_APP_HELPER:-/Applications/GeneFox.app/Contents/Helpers/genefox}" \
         "${HOME:-}/Applications/GeneFox.app/Contents/Helpers/genefox"; do
         if [ -f "$genefox_path" ] && [ -x "$genefox_path" ]; then
             printf '%s\n' "$genefox_path"
@@ -24,12 +24,24 @@ genefox_locate() {
     return 1
 }
 
-# True when $1 is a macOS app's embedded helper (GeneFox.app/Contents/Helpers/genefox). That copy
-# runs in its own App Sandbox: it reads and writes only its containers and the
-# GeneFox group container, ~/Library/Group Containers/6NXG8V2R8W.com.vds.GeneFox.
+# True when $1 is a macOS app's embedded helper (GeneFox.app/Contents/Helpers/genefox).
 genefox_is_app_helper() {
     case $1 in
         *.app/Contents/Helpers/genefox) return 0 ;;
+    esac
+    return 1
+}
+
+# True when $1 is the App Store app's helper, which runs in its own App Sandbox: it reads and
+# writes only its containers and the GeneFox group container,
+# ~/Library/Group Containers/6NXG8V2R8W.com.vds.GeneFox. The direct-download (Developer ID)
+# app's helper is unsandboxed, like the standalone CLI. Read from the signature; one that
+# cannot be read counts as sandboxed, the restrictive case.
+genefox_is_sandboxed_app_helper() {
+    genefox_is_app_helper "$1" || return 1
+    genefox_entitlements=$(/usr/bin/codesign -d --entitlements - "$1" 2>/dev/null) || return 0
+    case $genefox_entitlements in
+        *com.apple.security.app-sandbox*) return 0 ;;
     esac
     return 1
 }
@@ -43,7 +55,7 @@ genefox_app_output_dir() {
 # directory outside the GeneFox group container is dropped and the helper's default (that
 # container's Agent Output folder) applies. Call directly, not in $(...): it unsets in this shell.
 genefox_prepare_environment() {
-    if genefox_is_app_helper "$1" && [ -n "${GENEFOX_OUTPUT_DIR:-}" ]; then
+    if [ -n "${GENEFOX_OUTPUT_DIR:-}" ] && genefox_is_sandboxed_app_helper "$1"; then
         case $GENEFOX_OUTPUT_DIR in
             "${HOME:-}/Library/Group Containers/6NXG8V2R8W.com.vds.GeneFox/"*) ;;
             *) printf 'genefox: the GeneFox app helper writes to %s, not %s\n' \

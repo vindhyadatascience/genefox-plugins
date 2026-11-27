@@ -10,11 +10,11 @@
     },
     ".claude-plugin/plugin.json": {
       "mode": "100644",
-      "sha256": "a62480354be0bd183b6312046c6de1b3b98cb89cdfa28048b53155ea4ebcc8e8"
+      "sha256": "7d5000de1a0fea1f10e5e7410a3e6581f4bb21cd2b98c7f3950f9842a74d587d"
     },
     ".codex-mcp.json": {
       "mode": "100644",
-      "sha256": "96dde39ccb06a4c9b5cf2a62f1e7e170973641c4ba92dc2c120ec6f8f54034f2"
+      "sha256": "766a0456a9b91aa7eed6340c6768c8ceaea7f4cd55e959778660822737cca076"
     },
     ".codex-plugin/plugin.json": {
       "mode": "100644",
@@ -22,7 +22,7 @@
     },
     ".gitattributes": {
       "mode": "100644",
-      "sha256": "2c484879746c57ea32036d7de8597c7a58dfdcea2ba2d82d1c97f0b4c1acefea"
+      "sha256": "3c4c2790fd5080d4b353b68676d9ef0f41824fa02800b8f96029a9159eb62b7f"
     },
     ".mcp.json": {
       "mode": "100644",
@@ -42,15 +42,15 @@
     },
     "README.md": {
       "mode": "100644",
-      "sha256": "88abf1da6a9256c4751e303f18281909824947f07af3875c55b5daa28800e6d9"
+      "sha256": "4d48f0e4dfe086f001593585684a6b113256fd2b400ec4fbb6cb78c874fcd9de"
     },
     "bin/genefox-check": {
       "mode": "100755",
-      "sha256": "3f9b04d2a64b077b8c262d7665156f83a93cf4d2f0bd18feba78a748a33fae8a"
+      "sha256": "5adb7531599a66b720824d2117c55f57ec8156a8c2af90fa86bd8da5d69c0c05"
     },
     "bin/genefox-install": {
       "mode": "100755",
-      "sha256": "47561c3c3d1a80abbf438ce64e17a4b991fbacf4928e43544bcf7f697b8b6596"
+      "sha256": "74c3562161f84f079b1c98c938b593f94dc7adbcddd5eccf4c8df8a33d58a88d"
     },
     "bin/genefox-install.cmd": {
       "mode": "100644",
@@ -58,15 +58,15 @@
     },
     "bin/genefox-launch": {
       "mode": "100755",
-      "sha256": "94c7a3358a62403d74f027551c0edb50b626a089a3dd763f2061ce00a1d86e79"
+      "sha256": "b70ef2e244f3917472ba954ca5783f67b70830af41f7335956b2c5444b13b54b"
     },
     "bin/genefox-launch.cmd": {
       "mode": "100644",
-      "sha256": "8f502fe3aaafc31ac9ef7ff549057db8e4bb79715a4339217d81845ad0ba3ea8"
+      "sha256": "ce8f60940040e33649971145c2653fcf3913833220b4adf67c4085127e7e6699"
     },
     "bin/genefox-locate.sh": {
       "mode": "100755",
-      "sha256": "272db4d2036bd592c790e40406dcf39234d70051c6099f64cca8250e35bbdcd9"
+      "sha256": "17504913100e95331a6c02921a3d42c6be7ca2e9580c5c8be6ab8dbe2a46d792"
     },
     "hooks/hooks.json": {
       "mode": "100644",
@@ -78,11 +78,11 @@
     },
     "libexec/install-genefox-cli.ps1": {
       "mode": "100644",
-      "sha256": "cb432cda888ba8e205ee36518e54a9283734cc830c28da1ddd559740b49f55db"
+      "sha256": "c6c43c4ecf7e591af38d2978483ab13e3efb44fe0beb7a9159942845d856d068"
     },
     "libexec/install-genefox-cli.sh": {
       "mode": "100755",
-      "sha256": "e75ed683a1f1e216bd59babe7ef9f794f449b6744619b18ab2a2cf3f977c402b"
+      "sha256": "10d5cc96ba7d55e765c0c724ce1cc5b81b09345429da9cd608b922037bf88bd2"
     },
     "opencode/opencode.json": {
       "mode": "100644",
@@ -90,19 +90,19 @@
     },
     "skills/genefox-differential/SKILL.md": {
       "mode": "100644",
-      "sha256": "b4b10fbee25ff742fa50c52fbb02df38aae8d2231e21919bb033a4ae3a35b4d8"
+      "sha256": "a15995b384ede320f21f1982234b1b89b66d141286952732d3464d27bfc98ff7"
     },
     "skills/genefox-geo/SKILL.md": {
       "mode": "100644",
-      "sha256": "4a41699a3fee98792c9792842efac8cbd40f84925ac34e38356611656962cc2b"
+      "sha256": "aa1f045f3756ae02ca7b3cf11c6cd6c0f4cd20d948fb7438d8e6617b26b66630"
     },
     "skills/genefox-reference/SKILL.md": {
       "mode": "100644",
-      "sha256": "eb24024a1acadf02a8e52a7d156ab5adda4ac023dd6091aa7fa6f833ba0ce484"
+      "sha256": "fe5254a5f55aa3d8e7d324094ab3cf612686751596492dcabe794d1fa1bb087b"
     },
     "skills/genefox-reporting/SKILL.md": {
       "mode": "100644",
-      "sha256": "b2d19477227b7f020c9c012a0e62912e4b0b259ad182ab51209ce6a988b1d40a"
+      "sha256": "7148e05a11051d577bca234a38931ca573c293af60079314f2d976bc66fdedf3"
     },
     "skills/genefox-reporting/assets/GeneFoxReportMark1200.png": {
       "mode": "100644",
@@ -110,19 +110,19 @@
     },
     "skills/genefox-reporting/references/method-choice.md": {
       "mode": "100644",
-      "sha256": "8444b93adad0c694209e32864ebb71d6e0ec5b930b97954f7d069d670ac07793"
+      "sha256": "a47de371f5474d59befe6da721efed163cbb568a3548f6cc3f8c397d6460ab01"
     },
     "skills/genefox-setup/SKILL.md": {
       "mode": "100644",
-      "sha256": "2cbc9bcf7eecc6b36c9e4b622c12a39f2d464df2c6041f7fcbab173d5756077c"
+      "sha256": "d2c2fdaa606a9767f92d12b1b911a7997efae2a87b34f5878d4289083cbbcbe7"
     },
     "skills/genefox-survival/SKILL.md": {
       "mode": "100644",
-      "sha256": "281c8567f765a4200552859569dba8f123a0ae329f938fd5b36422cf015028c3"
+      "sha256": "7bb9c82cdb73c06fe0e513050157440de7c1c92a9eb053db261a6913e29bdb0b"
     },
     "skills/genefox-tcga-gene/SKILL.md": {
       "mode": "100644",
-      "sha256": "71527040c1fc91c664cccdbc92abc593dc1e619640d7d7caaeaa385436970068"
+      "sha256": "6cad9b662c2587ed63a7eafcecb15cd56a1fdf02901970268ab2e323a3357697"
     }
   },
   "license": "Apache-2.0",
@@ -133,9 +133,9 @@
     "bundled": false,
     "license": "proprietary",
     "sdk_contract": 1,
-    "tool_catalogue_sha256": "63913e8992ae8d2d0c6485fcd112f5b8089007d578b09c3aaeb0a3bab907932c"
+    "tool_catalogue_sha256": "b19916ec3eae5d76b99135db8258e57a7c6d12620372fe3c3ffdd94f0298e25f"
   },
   "schema_version": 1,
-  "source_commit": "9b6f3fa3f5b4527d855dd5d232548bcaea75f406",
+  "source_commit": "26a144d30bbdf27c8d09d78f156d279e83c99d49",
   "source_path": "genefox-plugins"
 }

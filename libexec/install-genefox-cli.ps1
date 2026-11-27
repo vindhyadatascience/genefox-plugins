@@ -3,11 +3,16 @@
 # service.
 #
 #   irm <release base>/install.ps1 | iex
-#   powershell -ExecutionPolicy Bypass -File install-genefox-cli.ps1 [-Prefix DIR] [-Version X.Y.Z] [-Base URL]
-#   powershell -ExecutionPolicy Bypass -File install-genefox-cli.ps1 -Helper [-HelperProject ID -HelperApiKey KEY]
-#   powershell -ExecutionPolicy Bypass -File install-genefox-cli.ps1 -UninstallHelper
-#   powershell -ExecutionPolicy Bypass -File install-genefox-cli.ps1 -HelperHardened [-HelperProject ID -HelperApiKey KEY]
-#   powershell -ExecutionPolicy Bypass -File install-genefox-cli.ps1 -UninstallHelperHardened
+#   powershell -ExecutionPolicy RemoteSigned -File install-genefox-cli.ps1 [-Prefix DIR] [-Version X.Y.Z] [-Base URL]
+#   powershell -ExecutionPolicy RemoteSigned -File install-genefox-cli.ps1 -Helper [-HelperProject ID -HelperApiKey KEY]
+#   powershell -ExecutionPolicy RemoteSigned -File install-genefox-cli.ps1 -UninstallHelper
+#   powershell -ExecutionPolicy RemoteSigned -File install-genefox-cli.ps1 -HelperHardened [-HelperProject ID -HelperApiKey KEY]
+#   powershell -ExecutionPolicy RemoteSigned -File install-genefox-cli.ps1 -UninstallHelperHardened
+#
+# Never use -ExecutionPolicy Bypass: RemoteSigned is enough. If Windows refuses the
+# downloaded copy (Mark of the Web), unblock the file you verified instead of widening
+# the policy:
+#   Unblock-File -LiteralPath .\install-genefox-cli.ps1
 #
 # The Windows twin of install-genefox-cli.sh, with the same checks in the same order, and
 # nothing unpacked before both pass:
@@ -61,6 +66,10 @@
 # runs it as the service (`genefox.exe helper service`). The staging folder is removed whatever
 # happens. -UninstallHelperHardened stages the same way and runs `genefox helper uninstall` from
 # that copy.
+#
+# -Helper and -HelperHardened need a release that offers the account helper: while the downloaded
+# genefox's `doctor` reports "account helper: unavailable" (GeneFox 1.1.0), they are refused before
+# anything is installed or changed. The uninstall switches always run.
 #
 # Signature verification uses minisign.exe when it is on PATH (winget install jedisct1.minisign),
 # and otherwise OpenSSL 3's Ed25519: openssl on PATH, or the one Git for Windows ships. .NET
@@ -441,6 +450,11 @@ function Resolve-Release([string]$work) {
     return @{ Pubkey = $pubkey; Base = $base; Version = $version; Platform = (Get-Platform) }
 }
 
+# Whether this run sets up an account helper, however it was asked for: -Helper or
+# -HelperHardened, or their GENEFOX_HELPER=1 / GENEFOX_HELPER_HARDENED=1 spellings, which set the
+# same switches. Every helper install is gated by this one predicate.
+function Test-InstallsHelper { return [bool]($Helper -or $HelperHardened) }
+
 function Install-GeneFoxCli($release, [string]$work) {
     $version = $release.Version
     $platform = $release.Platform
@@ -459,6 +473,15 @@ function Install-GeneFoxCli($release, [string]$work) {
     # cannot run never replaces one that works.
     $null = Invoke-Native $exe @('--version')
     if ($LASTEXITCODE -ne 0) { Fail 'the downloaded genefox does not run on this machine. Nothing was installed.' }
+    # The account helper is offered per release: while this genefox's doctor reports
+    # "account helper: unavailable", -Helper and -HelperHardened stop here, before anything is
+    # changed. A release from before that line prints none and had no such gate.
+    if (Test-InstallsHelper) {
+        $doctor = @(Invoke-Native $exe @('doctor', '--output-dir', (Join-Path $work 'doctor')))
+        if (@($doctor | Where-Object { "$_".TrimEnd() -ceq 'account helper: unavailable' }).Count) {
+            Fail "the account helper is not available in GeneFox $version, so -Helper and -HelperHardened cannot set it up. Nothing was installed or changed; run without them to install genefox."
+        }
+    }
 
     $bin = Join-Path $Prefix 'bin'
     $share = Join-Path $Prefix 'share'
@@ -474,12 +497,21 @@ function Install-GeneFoxCli($release, [string]$work) {
     # A running per-user helper from this prefix holds genefox.exe and bin\'s runtime DLLs: stopped here, as late
     # as possible (everything is verified), and started again when the install ends either way.
     Suspend-UserHelper
-    foreach ($name in ($owned | Sort-Object -Unique)) {
-        $target = Join-Path $bin $name
-        if (Test-Path -LiteralPath $target) { Remove-Item -LiteralPath $target -Recurse -Force }
-    }
+    # Set aside, never deleted in place: a genefox still running from this
+    # prefix (an MCP server a Claude client started) holds genefox.exe and its DLLs, which Windows
+    # lets be renamed but not deleted or overwritten. Each is moved into <prefix>\.genefox-replaced
+    # (the same volume), so the running server keeps its files and the new ones take the names.
+    # All or nothing: if anything cannot be moved (a file open without delete sharing), what was
+    # moved goes back and the install stops with the old install whole. The next install clears
+    # what is no longer in use.
+    $aside = Join-Path $Prefix '.genefox-replaced'
+    Clear-SetAside $aside
     $shareGenefox = Join-Path $share 'genefox'
-    if (Test-Path -LiteralPath $shareGenefox) { Remove-Item -LiteralPath $shareGenefox -Recurse -Force }
+    $targets = @(($owned | Sort-Object -Unique) | ForEach-Object { Join-Path $bin $_ }) + @($shareGenefox)
+    Move-Aside @($targets | Where-Object { Test-Path -LiteralPath $_ }) $aside
+    # A `genefox update` whose undo failed leaves this marker; this full install clears it.
+    $updateMarker = Join-Path $Prefix '.genefox-update-inconsistent'
+    if (Test-Path -LiteralPath $updateMarker) { Remove-Item -LiteralPath $updateMarker -Force }
     Copy-Item -LiteralPath (Join-Path $src 'share\genefox') -Destination $shareGenefox -Recurse
     $shipped | ForEach-Object {
         Copy-Item -LiteralPath $_.FullName -Destination $bin -Recurse
@@ -499,6 +531,36 @@ function Install-GeneFoxCli($release, [string]$work) {
     } else {
         [Environment]::SetEnvironmentVariable('Path', (($entries + $bin) -join ';'), 'User')
         Say "added $bin to your user PATH; open a new terminal to run genefox by name"
+    }
+}
+
+# What earlier installs set aside, deleted where nothing holds it any more.
+function Clear-SetAside([string]$aside) {
+    if (-not (Test-Path -LiteralPath $aside)) { return }
+    Get-ChildItem -LiteralPath $aside -Force | ForEach-Object {
+        try { Remove-Item -LiteralPath $_.FullName -Recurse -Force -ErrorAction Stop } catch { }
+    }
+}
+
+# Moves each path into $aside under a fresh name, or none of them: on the first that cannot be
+# moved, the ones already moved go back and the install stops.
+function Move-Aside([string[]]$paths, [string]$aside) {
+    if ($paths.Count -eq 0) { return }
+    New-Item -ItemType Directory -Force -Path $aside | Out-Null
+    $moved = @()
+    foreach ($path in $paths) {
+        $destination = Join-Path $aside ([guid]::NewGuid().ToString('N') + '-' + (Split-Path -Leaf $path))
+        try {
+            Move-Item -LiteralPath $path -Destination $destination -ErrorAction Stop
+            $moved += , @($path, $destination)
+        } catch {
+            [array]::Reverse($moved)
+            foreach ($pair in $moved) { Move-Item -LiteralPath $pair[1] -Destination $pair[0] -ErrorAction SilentlyContinue }
+            Fail "$path is in use and cannot be replaced; close the program using it and run the installer again. Nothing was changed."
+        }
+    }
+    foreach ($pair in $moved) {
+        try { Remove-Item -LiteralPath $pair[1] -Recurse -Force -ErrorAction Stop } catch { }
     }
 }
 
@@ -568,6 +630,24 @@ function Update-HelperRunEntry {
 
 function Remove-HelperRunEntry {
     if ($null -ne (Get-HelperRunEntry)) { Remove-ItemProperty -LiteralPath (Get-HelperRunKey) -Name $HELPER_RUN_VALUE }
+}
+
+# The helper's stable copies and its supplier ledger: since the Claude extension
+# can supply the per-user helper too, each install that bundles it registers its own genefox, and the
+# Run value then runs a copy from here. Tests use a folder under their root.
+function Get-HelperBundlesRoot {
+    if ($HelperUserTestRoot) { return Join-Path $HelperUserTestRoot 'HelperBundles' }
+    return Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) 'GeneFox\HelperBundles'
+}
+
+function Test-HelperSuppliers { return Test-Path -LiteralPath (Join-Path (Get-HelperBundlesRoot) 'suppliers.json') -PathType Leaf }
+
+# Whether the Run value runs a copy from the store (installs supply the helper) rather than this prefix.
+function Test-HelperRunEntryInStore {
+    $entry = Get-HelperRunEntry
+    if ($null -eq $entry) { return $false }
+    $root = (Get-HelperBundlesRoot).TrimEnd('\') + '\'
+    return $entry.TrimStart('"').StartsWith($root, [StringComparison]::OrdinalIgnoreCase)
 }
 
 # Elevated (review M2): an elevated token's default owner is Administrators, so a per-user helper
@@ -679,9 +759,18 @@ function Install-HelperUser($configuration) {
         $arguments += @('--project', $configuration.Project, '--api-key', $configuration.ApiKey)
     }
     if ((Invoke-UserHelper $arguments) -ne 0) { Fail 'genefox helper setup did not finish' }
-    Set-HelperRunEntry
     $script:ResumeUserHelper = $false
-    if ((Invoke-UserHelper @('start')) -ne 0) { Fail 'genefox helper start did not start the helper' }
+    if (Test-HelperSuppliers) {
+        # Installs supply the helper: this prefix registers its genefox as one of
+        # them (cli:direct, the name -UninstallHelper removes), and never takes over the Run value.
+        $bin = Split-Path -Parent (Get-GenefoxExe)
+        if ((Invoke-UserHelper @('install', '--user', '--supplier', 'cli:direct', '--from', $bin)) -ne 0) {
+            Fail 'genefox helper install --user did not register this prefix with the helper'
+        }
+    } else {
+        Set-HelperRunEntry
+        if ((Invoke-UserHelper @('start')) -ne 0) { Fail 'genefox helper start did not start the helper' }
+    }
     Say 'the GeneFox account helper is set up for this account (no administrator approval); it starts when you sign in'
     if (-not ($configuration.Project -and $configuration.ApiKey)) {
         Say 'it has no account configuration, so it cannot link yet; re-run with -HelperProject and -HelperApiKey'
@@ -696,6 +785,18 @@ function Install-HelperUser($configuration) {
 # earlier program).
 function Uninstall-HelperUser {
     Assert-NotElevated
+    if (Test-HelperSuppliers) {
+        # Installs supply the helper: this prefix removes only its own registration
+        # (adopted as cli:direct); the last one out signs it out and removes its credential and Run value.
+        $removed = Invoke-UserHelper @('uninstall', '--user', '--supplier', 'cli:direct')
+        if ($removed -eq 3) {
+            Say 'this prefix does not supply the per-user helper, which other installs (such as the Claude extension) do; it is left as it is'
+            return
+        }
+        if ($removed -ne 0) { Fail 'genefox helper uninstall --user did not finish; nothing else was removed' }
+        Say 'this prefix no longer supplies the per-user GeneFox account helper'
+        return
+    }
     $legacy = Get-LegacyHelperExe
     $legacyExe = if (Test-Path -LiteralPath $legacy -PathType Leaf) { $legacy } else { '' }
     $setUp = $legacyExe -or ($null -ne (Get-HelperRunEntry))
@@ -713,7 +814,8 @@ function Uninstall-HelperUser {
         if ((Invoke-UserHelper @('remove-data') $legacyExe) -ne 0) { Fail "genefox helper remove-data did not remove the helper's folder" }
     }
     if ($legacyExe) { Remove-Item -LiteralPath $legacyExe -Force }
-    Remove-HelperRunEntry
+    # A Run value that runs a copy from the store belongs to the installs that supply the helper.
+    if (-not (Test-HelperRunEntryInStore)) { Remove-HelperRunEntry }
     Say 'the per-user GeneFox account helper and its credential are removed'
 }
 
@@ -756,7 +858,7 @@ function Invoke-HelperStep([string]$mode, $release) {
     $encoded = Get-HelperCommand $mode $release $project $apiKey $adminPrompt
     Say "the account helper needs administrator approval to $mode; approve the prompt to continue"
     $child = Start-Process -FilePath (Join-Path $PSHOME 'powershell.exe') -Verb RunAs -Wait -PassThru `
-        -ArgumentList @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-EncodedCommand', $encoded)
+        -ArgumentList @('-NoProfile', '-ExecutionPolicy', 'RemoteSigned', '-EncodedCommand', $encoded)
     if ($child.ExitCode -ne 0) { Fail "the account helper step did not finish (exit $($child.ExitCode)); see its window for why" }
     if ($mode -eq 'install') {
         Say 'the GeneFox account helper is installed'
