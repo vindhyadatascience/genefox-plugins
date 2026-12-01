@@ -9,7 +9,7 @@
     "genefox": {
       "type": "local",
       "command": [
-        "{env:GENEFOX_PLUGIN_ROOT}/bin/genefox-launch",
+        "{env:GENEFOX_PLUGIN_ROOT}/scripts/genefox-launch",
         "mcp",
         "--no-model-tools"
       ],

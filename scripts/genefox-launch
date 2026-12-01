@@ -23,5 +23,5 @@ if genefox_executable=$(genefox_locate); then
     genefox_prepare_environment "$genefox_executable"
     exec "$genefox_executable" "$@"
 fi
-printf '%s\n' 'genefox not found: ask to run bin/genefox-install from the installed plugin root (bin/genefox-install.cmd on Windows), or set GENEFOX_BIN' >&2
+printf '%s\n' 'genefox not found: ask to run scripts/genefox-install from the installed plugin root (scripts/genefox-install.cmd on Windows), or set GENEFOX_BIN' >&2
 exit 127

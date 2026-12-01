@@ -1,7 +1,7 @@
 {
   "mcpServers": {
     "genefox": {
-      "command": "bin/genefox-launch",
+      "command": "scripts/genefox-launch",
       "args": [
         "mcp",
         "--no-model-tools"

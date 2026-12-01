@@ -13,7 +13,7 @@ install the plugin first. When the CLI is missing, the setup skill offers this c
 for your approval:
 
 ```sh
-"<installed-plugin-root>/bin/genefox-install"
+"<installed-plugin-root>/scripts/genefox-install"
 ```
 
 On native Windows use `"<installed-plugin-root>\bin\genefox-install.cmd"`. It runs the
@@ -38,10 +38,10 @@ release's signed account-helper bundle, verified, beside the CLI and registers n
 plugin's genefox registers it the first time it needs the helper. The `libexec/`
 release verifiers are source-identical to the repository release installers.
 After a successful install, restart or reconnect the GeneFox MCP server in your client
-and run `bin/genefox-check`. A signed public release must be available; this package
+and run `scripts/genefox-check`. A signed public release must be available; this package
 contains no CLI binary. You can also supply an existing CLI through `GENEFOX_BIN`.
 
-`bin/genefox-locate.sh` finds the binary. It takes the first match in this order:
+`scripts/genefox-locate.sh` finds the binary. It takes the first match in this order:
 
 1. The file named by `GENEFOX_BIN`, if it is a regular, executable file.
 2. `genefox` on `PATH`.
@@ -56,7 +56,7 @@ If none matches, the launcher offers the bundled explicit installer or `GENEFOX_
 
 ### Windows
 
-The launcher and check are POSIX shell scripts, and `bin/genefox-launch.cmd` is the launcher's Windows twin, with the same search order (`GENEFOX_BIN`, `genefox.exe` on `PATH`, then `%LOCALAPPDATA%\Programs\GeneFox\bin\genefox.exe`) and the same message and exit status 127. No manifest names it. On Windows, Claude Code runs the MCP command `${CLAUDE_PLUGIN_ROOT}/bin/genefox-launch` without a shell, and the bare name resolves to the `.cmd` beside the script (verified with Claude Code 2.1.268). The SessionStart hook stays the POSIX `genefox-check`, because Claude Code runs hook commands through Git Bash on Windows. Keep `bin/*.cmd` in CRLF: they are committed with CRLF and `.gitattributes` marks them `-text`, so Git never converts them. Claude Desktop's chat loads neither this plugin's hook nor its skills: there GeneFox ships as a Desktop extension (`.mcpb`) that bundles `genefox.exe`, with each skill as its own zip, so nothing there needs a shell.
+The launcher and check are POSIX shell scripts, and `scripts/genefox-launch.cmd` is the launcher's Windows twin, with the same search order (`GENEFOX_BIN`, `genefox.exe` on `PATH`, then `%LOCALAPPDATA%\Programs\GeneFox\bin\genefox.exe`) and the same message and exit status 127. No manifest names it. On Windows, Claude Code runs the MCP command `${CLAUDE_PLUGIN_ROOT}/scripts/genefox-launch` without a shell, and the bare name resolves to the `.cmd` beside the script (verified with Claude Code 2.1.268). The SessionStart hook stays the POSIX `genefox-check`, because Claude Code runs hook commands through Git Bash on Windows. Keep `scripts/*.cmd` in CRLF: they are committed with CRLF and `.gitattributes` marks them `-text`, so Git never converts them. Claude Desktop's chat loads neither this plugin's hook nor its skills: there GeneFox ships as a Desktop extension (`.mcpb`) that bundles `genefox.exe`, with each skill as its own zip, so nothing there needs a shell.
 
 ## Install in Claude Code
 
@@ -121,7 +121,7 @@ Claude Code writes figures and exports to `${CLAUDE_PLUGIN_DATA}/output` through
 
 ## Troubleshooting
 
-Run `bin/genefox-check` from the plugin directory. It prints the binary path and version, runs `genefox doctor`, and ends with `doctor: healthy` or `doctor: unhealthy`. It exits 0 only when the binary is found and doctor passes. A SessionStart hook runs `genefox-check --quiet`: it is silent when the CLI is current and healthy, offers one install line when missing, and warns when the CLI is older than 1.1.2 or its version cannot be read. Neither mode installs anything.
+Run `scripts/genefox-check` from the plugin directory. It prints the binary path and version, runs `genefox doctor`, and ends with `doctor: healthy` or `doctor: unhealthy`. It exits 0 only when the binary is found and doctor passes. A SessionStart hook runs `genefox-check --quiet`: it is silent when the CLI is current and healthy, offers one install line when missing, and warns when the CLI is older than 1.1.2 or its version cannot be read. Neither mode installs anything.
 
 - Binary missing or too old: approve the explicit bundled installer command, or set `GENEFOX_BIN` to an existing current executable.
 - Resource or font failures: use a complete install, or point `GENEFOX_RESOURCES` at a complete scientific resources directory.
@@ -130,7 +130,7 @@ Run `bin/genefox-check` from the plugin directory. It prints the binary path and
 
 ## Demo walkthrough
 
-Type these prompts in Claude Code with the plugin installed. Run `bin/genefox-check` first, because first calls download data and may take minutes.
+Type these prompts in Claude Code with the plugin installed. Run `scripts/genefox-check` first, because first calls download data and may take minutes.
 
 1. "Is high TP53 expression associated with worse overall survival in TCGA-BRCA? Show the Kaplan-Meier figure." Skill: `genefox-survival` (`tcga_survival`).
 2. "Is TP53 higher in TCGA-BRCA tumors than in adjacent normal tissue and GTEx?" Skill: `genefox-tcga-gene` (`tcga_tumor_normal`).
@@ -152,15 +152,15 @@ codex plugin list --marketplace genefox --json
 
 For a mirror repository containing this package at its root, use that repository's URL or local checkout as the marketplace source. These commands use the installed CLI's `plugin marketplace add`, `plugin add`, and `plugin list` subcommands. Start a new Codex session after installation.
 
-Codex reads `.agents/plugins/marketplace.json`; its local `source.path: "./"` resolves from the marketplace root (the checkout or installed package), not from `.agents/plugins`. It loads the supported compatibility manifest `.codex-plugin/plugin.json`, whose `skills: "./skills/"` discovers the same seven `SKILL.md` files Claude Code uses and whose `mcpServers: "./.codex-mcp.json"` selects Codex's own server entry. Codex does not expand `${CLAUDE_PLUGIN_ROOT}` (or any plugin variable) in MCP config and sets none in the server's environment, so that entry runs the relative command `bin/genefox-launch` with `cwd: "."`, which Codex resolves to the installed plugin's root (verified with codex 0.159). Codex also starts MCP servers with a filtered environment, so the entry forwards `GENEFOX_BIN`, `GENEFOX_RESOURCES`, `GENEFOX_OUTPUT_DIR`, and `XDG_RUNTIME_DIR` and `XDG_STATE_HOME`, where the Linux account helper keeps its sockets and state (`env_vars`). With no plugin data folder, figures and exports go to `~/GeneFox/agent-output` unless `GENEFOX_OUTPUT_DIR` is set.
+Codex reads `.agents/plugins/marketplace.json`; its local `source.path: "./"` resolves from the marketplace root (the checkout or installed package), not from `.agents/plugins`. It loads the supported compatibility manifest `.codex-plugin/plugin.json`, whose `skills: "./skills/"` discovers the same seven `SKILL.md` files Claude Code uses and whose `mcpServers: "./.codex-mcp.json"` selects Codex's own server entry. Codex does not expand `${CLAUDE_PLUGIN_ROOT}` (or any plugin variable) in MCP config and sets none in the server's environment, so that entry runs the relative command `scripts/genefox-launch` with `cwd: "."`, which Codex resolves to the installed plugin's root (verified with codex 0.159). Codex also starts MCP servers with a filtered environment, so the entry forwards `GENEFOX_BIN`, `GENEFOX_RESOURCES`, `GENEFOX_OUTPUT_DIR`, and `XDG_RUNTIME_DIR` and `XDG_STATE_HOME`, where the Linux account helper keeps its sockets and state (`env_vars`). With no plugin data folder, figures and exports go to `~/GeneFox/agent-output` unless `GENEFOX_OUTPUT_DIR` is set.
 
-If you previously configured a direct `[mcp_servers.genefox]` entry, remove that entry from your Codex configuration before installing: it shadows the plugin's server. The plugin needs no separate MCP registration. Codex may discover the shared SessionStart check, but skips plugin hooks until the user reviews and trusts them; run `bin/genefox-check` through the setup skill when needed.
+If you previously configured a direct `[mcp_servers.genefox]` entry, remove that entry from your Codex configuration before installing: it shadows the plugin's server. The plugin needs no separate MCP registration. Codex may discover the shared SessionStart check, but skips plugin hooks until the user reviews and trusts them; run `scripts/genefox-check` through the setup skill when needed.
 
 Codex uses manifest skill discovery, with no `.agents/skills` symlink, and a Codex-specific MCP file beside the shared Claude one, with no manual MCP fallback. See [OpenAI's plugin packaging conventions](https://developers.openai.com/plugins/build/plugins) for the packaging contract. The installed-package smoke checks skill discovery, launcher resolution, environment forwarding, server connection, analysis calls and cancellation. Repeat it after changing the plugin or upgrading Codex.
 
 ### Install in OpenCode
 
-OpenCode has no plugin marketplace for MCP servers and skills, so this package ships one config file, `opencode/opencode.json`, that points OpenCode at the same `bin/genefox-launch` and the same seven `skills/` directories. Nothing is copied. Point two environment variables at the package, for example in your shell profile:
+OpenCode has no plugin marketplace for MCP servers and skills, so this package ships one config file, `opencode/opencode.json`, that points OpenCode at the same `scripts/genefox-launch` and the same seven `skills/` directories. Nothing is copied. Point two environment variables at the package, for example in your shell profile:
 
 ```sh
 git clone https://github.com/vindhyadatascience/genefox-plugins.git "$HOME/src/genefox-plugins"
@@ -179,18 +179,18 @@ The config file holds:
 
 | Key | Value | Why |
 | --- | --- | --- |
-| `mcp.genefox.command` | `["{env:GENEFOX_PLUGIN_ROOT}/bin/genefox-launch", "mcp", "--no-model-tools"]` | the shared launcher: same binary lookup and install-fix message as the other hosts |
+| `mcp.genefox.command` | `["{env:GENEFOX_PLUGIN_ROOT}/scripts/genefox-launch", "mcp", "--no-model-tools"]` | the shared launcher: same binary lookup and install-fix message as the other hosts |
 | `mcp.genefox.timeout` | `960000` | OpenCode's per-server `timeout` (ms) bounds every request, tool calls included, not only tool listing; 960 s covers the 900 s tools |
 | `mcp.genefox.environment.GENEFOX_OUTPUT_DIR` | `{env:HOME}/GeneFox/agent-output` | OpenCode has no plugin data directory; GeneFox creates this directory (0700) if it is missing |
 | `skills.paths` | `["{env:GENEFOX_PLUGIN_ROOT}/skills"]` | OpenCode scans the shared skill files in place |
 
 OpenCode resolves relative `skills.paths` and `command` paths from the workspace, not from the config file, so the file uses `{env:GENEFOX_PLUGIN_ROOT}` instead. Things to know:
 
-- **`GENEFOX_PLUGIN_ROOT` must be set and absolute.** If it is unset, OpenCode substitutes an empty string, `opencode mcp list` shows `ENOENT ... posix_spawn '/bin/genefox-launch'`, and no genefox skills are listed.
+- **`GENEFOX_PLUGIN_ROOT` must be set and absolute.** If it is unset, OpenCode substitutes an empty string, `opencode mcp list` shows `ENOENT ... posix_spawn '/scripts/genefox-launch'`, and no genefox skills are listed.
 - **`OPENCODE_CONFIG` names one file.** OpenCode merges it over your global `~/.config/opencode/opencode.json` and under a project `opencode.json`. If you already use `OPENCODE_CONFIG` for something else, copy the `mcp.genefox` and `skills` blocks into your own config instead, with `GENEFOX_PLUGIN_ROOT` still exported (or replace `{env:GENEFOX_PLUGIN_ROOT}` with the absolute path).
 - **Remove any hand-written `mcp.genefox` entry** (from the GeneFox MCP server guide) from your global or project config. Configs merge key by key, so a project `opencode.json` wins over `OPENCODE_CONFIG`, and leftover keys such as an old `environment` can merge into the plugin's entry.
-- **A missing binary shows as `MCP error -32000: Connection closed`.** OpenCode does not display the launcher's stderr. Run `$GENEFOX_PLUGIN_ROOT/bin/genefox-check` to see the fix line.
-- **No SessionStart check.** OpenCode does not run the Claude Code hook; the `genefox-setup` skill runs `bin/genefox-check` when a call fails.
+- **A missing binary shows as `MCP error -32000: Connection closed`.** OpenCode does not display the launcher's stderr. Run `$GENEFOX_PLUGIN_ROOT/scripts/genefox-check` to see the fix line.
+- **No SessionStart check.** OpenCode does not run the Claude Code hook; the `genefox-setup` skill runs `scripts/genefox-check` when a call fails.
 - **Large results are truncated for the model.** OpenCode shortens long tool results and saves the full text under `~/.local/share/opencode/tool-output/`. Figures and exports are on disk in the output directory either way.
 - Tools are not pre-approved; OpenCode's normal permission settings apply.
 - **`opencode run` labels tool calls `Unknown`.** In non-interactive `run` mode the tool line reads like `⚙ genefox_tcga_projects Unknown`. That is OpenCode's status label, not an error; the result follows in full.

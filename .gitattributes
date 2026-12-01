@@ -1,2 +1,2 @@
 * text=auto eol=lf
-bin/*.cmd -text
+scripts/*.cmd -text

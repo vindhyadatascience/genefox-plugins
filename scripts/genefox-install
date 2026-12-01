@@ -42,4 +42,4 @@ if [ ! -f "$genefox_notice" ]; then
 fi
 printf '%s\n' 'GeneFox CLI third-party notice:'
 cat "$genefox_notice" || exit $?
-printf '%s\n' 'Restart or reconnect the GeneFox MCP server in your client, then run bin/genefox-check.'
+printf '%s\n' 'Restart or reconnect the GeneFox MCP server in your client, then run scripts/genefox-check.'

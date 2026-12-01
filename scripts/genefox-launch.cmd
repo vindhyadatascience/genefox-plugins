@@ -1,6 +1,6 @@
 @echo off
 rem Windows twin of genefox-launch: the MCP stdio launcher. Claude Code on Windows resolves
-rem the manifest's bare ${CLAUDE_PLUGIN_ROOT}/bin/genefox-launch to this file (PATHEXT); the
+rem the manifest's bare ${CLAUDE_PLUGIN_ROOT}/scripts/genefox-launch to this file (PATHEXT); the
 rem POSIX script beside it serves macOS and Linux. Same search order as genefox-locate.sh,
 rem with Windows' own install location: GENEFOX_BIN, genefox.exe on PATH, then
 rem %LOCALAPPDATA%\Programs\GeneFox\bin\genefox.exe (install-genefox-cli.ps1's default).
@@ -19,7 +19,7 @@ if not defined genefox_executable if defined LOCALAPPDATA if exist "%LOCALAPPDAT
 rem The message is echoed outside any ( ) block: its own parentheses would close one, and cmd
 rem parses a block whole, so the launcher failed on every run, found or not.
 if defined genefox_executable goto run
->&2 echo genefox not found: ask to run bin/genefox-install from the installed plugin root (bin/genefox-install.cmd on Windows), or set GENEFOX_BIN
+>&2 echo genefox not found: ask to run scripts/genefox-install from the installed plugin root (scripts/genefox-install.cmd on Windows), or set GENEFOX_BIN
 exit /b 127
 :run
 "%genefox_executable%" %*

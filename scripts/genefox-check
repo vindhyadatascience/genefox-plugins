@@ -15,7 +15,7 @@ case $# in
     *) printf '%s\n' 'usage: genefox-check [--quiet]' >&2; exit 1 ;;
 esac
 if ! genefox_executable=$(genefox_locate); then
-    printf '%s\n' 'genefox not found: ask to run bin/genefox-install from the installed plugin root (bin/genefox-install.cmd on Windows), or set GENEFOX_BIN' >&2
+    printf '%s\n' 'genefox not found: ask to run scripts/genefox-install from the installed plugin root (scripts/genefox-install.cmd on Windows), or set GENEFOX_BIN' >&2
     exit 1
 fi
 genefox_prepare_environment "$genefox_executable"
@@ -78,9 +78,9 @@ genefox_version_meets_minimum() {
 genefox_version_meets_minimum "$genefox_version"
 genefox_version_status=$?
 if [ "$genefox_version_status" -eq 1 ]; then
-    printf 'genefox: installed CLI %s is older than the plugin minimum %s; ask to run bin/genefox-install explicitly to update it\n' "$genefox_version" "$genefox_minimum_version" >&2
+    printf 'genefox: installed CLI %s is older than the plugin minimum %s; ask to run scripts/genefox-install explicitly to update it\n' "$genefox_version" "$genefox_minimum_version" >&2
 elif [ "$genefox_version_status" -ne 0 ]; then
-    printf 'genefox: cannot verify installed CLI version %s; plugin needs %s or newer; run bin/genefox-check for diagnostics\n' "$genefox_version" "$genefox_minimum_version" >&2
+    printf 'genefox: cannot verify installed CLI version %s; plugin needs %s or newer; run scripts/genefox-check for diagnostics\n' "$genefox_version" "$genefox_minimum_version" >&2
 fi
 if [ "$genefox_quiet" = false ]; then
     printf 'genefox: %s (%s)\n' "$genefox_executable" "$genefox_version"

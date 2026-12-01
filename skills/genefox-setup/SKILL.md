@@ -5,13 +5,13 @@ description: Set up, check and troubleshoot the GeneFox genomics tool server (mi
 
 # GeneFox setup and troubleshooting
 
-The plugin starts `genefox mcp` through `bin/genefox-launch`, which looks for the binary in
+The plugin starts `genefox mcp` through `scripts/genefox-launch`, which looks for the binary in
 this order: `$GENEFOX_BIN`, `genefox` on `PATH`, `~/.local/bin/genefox`, then the copy
 inside the GeneFox Mac app.
 
 ## When something is wrong
 
-1. Run `bin/genefox-check` from the installed plugin root (two directories above this
+1. Run `scripts/genefox-check` from the installed plugin root (two directories above this
    skill directory), or run `genefox doctor` if the binary is on `PATH`. Resolve the root
    from this skill's installed path. Claude Code also supplies `CLAUDE_PLUGIN_ROOT`;
    Codex does not supply or expand that variable for its MCP server. The check reports
@@ -19,15 +19,15 @@ inside the GeneFox Mac app.
    figure font passed their integrity checks.
 2. **Not found, or older than the plugin minimum (1.1.2):** offer the bundled installer.
    Resolve the installed plugin root as in step 1, then show the exact shell command and
-   obtain the user's explicit approval before running `<plugin-root>/bin/genefox-install`.
-   Claude Code can use `"${CLAUDE_PLUGIN_ROOT}/bin/genefox-install"`; Codex and OpenCode
+   obtain the user's explicit approval before running `<plugin-root>/scripts/genefox-install`.
+   Claude Code can use `"${CLAUDE_PLUGIN_ROOT}/scripts/genefox-install"`; Codex and OpenCode
    must use the resolved installed path. On native Windows show
    `"<plugin-root>\bin\genefox-install.cmd"` instead. Never run it automatically from a
    hook or launcher. It downloads the release, verifies GeneFox's pinned minisign signature
    and the archive's SHA-256 before installing, and shows the third-party notice. The
    default destination is `~/.local` (Windows: `%LOCALAPPDATA%\Programs\GeneFox`).
    Do not propose test key or mirror overrides for normal installs. After it succeeds,
-   have the client restart or reconnect its GeneFox MCP server, then run `bin/genefox-check`.
+   have the client restart or reconnect its GeneFox MCP server, then run `scripts/genefox-check`.
    If the user already has a standalone CLI elsewhere, they can set `GENEFOX_BIN` to it.
 3. **`resource_unavailable`:** the binary started without its resources. An installed
    release finds them at `<prefix>/share/genefox/Resources`; a source build needs

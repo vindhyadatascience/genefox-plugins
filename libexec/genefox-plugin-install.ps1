@@ -42,7 +42,7 @@ try {
     }
     Write-Output 'GeneFox CLI third-party notice:'
     Get-Content -LiteralPath $notice
-    Write-Output 'Restart or reconnect the GeneFox MCP server in your client, then run bin/genefox-check.'
+    Write-Output 'Restart or reconnect the GeneFox MCP server in your client, then run scripts/genefox-check.'
 } catch {
     Write-Error $_.Exception.Message -ErrorAction Continue
     exit 1
