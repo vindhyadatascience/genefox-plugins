@@ -152,6 +152,9 @@ was not supplied, even when it seems obvious from the quoted values.
    If you cannot open files in the output directory (Claude Desktop or claude.ai chat with
    no folder connected), pass `inline_image: true` on every figure call from the first one,
    so the figure itself comes back in the result; show it rather than only its path.
+   For a figure shown in chat, also pass `size: "single_column"` unless the user asked for
+   another size: the default double-column figure is drawn for a journal page, and its
+   text is too small to read at chat width. Offer the larger presets for export.
    After showing a figure, offer the other views in one short line: the tool's advertised
    `geometry` options (for example box, strip, violin, paired slope), a size preset, and
    PNG, SVG or TIFF. To redraw, call again with the new option; cached data makes it quick.
