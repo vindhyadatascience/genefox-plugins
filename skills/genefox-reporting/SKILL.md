@@ -149,8 +149,14 @@ was not supplied, even when it seems obvious from the quoted values.
 5. **Figures.** Each analysis writes a PNG and returns `figure.path`; read that file to show
    it or include it in the report. Use `figure.alt_text` as the description and
    `figure.data_table` for the values drawn. If `figure_unavailable` or `figure_refused` is present, say so and give its reason.
-   To redraw, call again with another `geometry` or `size`; cached data makes it quick.
-   Pass `inline_image: true` when the client cannot read the output directory.
+   If you cannot open files in the output directory (Claude Desktop or claude.ai chat with
+   no folder connected), pass `inline_image: true` on every figure call from the first one,
+   so the figure itself comes back in the result; show it rather than only its path.
+   After showing a figure, offer the other views in one short line: the tool's advertised
+   `geometry` options (for example box, strip, violin, paired slope), a size preset, and
+   PNG, SVG or TIFF. To redraw, call again with the new option; cached data makes it quick.
+   Some clients stop waiting after about two minutes; run a multi-cohort comparison one
+   cohort per call rather than as one long request.
    Choose from the tool's advertised geometry enum. Expression bar charts are retired;
    use box, strip or violin where offered. Older stored `bar`/`median_bar` choices open
    as box plots with a migration notice; MCP accepts those aliases for one release.

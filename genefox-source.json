@@ -82,11 +82,11 @@
     },
     "scripts/genefox-launch": {
       "mode": "100755",
-      "sha256": "3b7ef2cdf70ce8e03115eb0c46fd4c58ee5879bb4ad6394217910a2d8e895825"
+      "sha256": "58587dfa05523f471224c1f8a1803cf61f94e5da5037bb839b0cb19a1fea0104"
     },
     "scripts/genefox-launch.cmd": {
       "mode": "100644",
-      "sha256": "7c4a81151b863fc5b0181167049806ba983aab20e665e067ec2536f7d67ebcf9"
+      "sha256": "6de3427c268961eeb2540fbafc2e4cfcdbe77e3925aa72b512dd03230698616e"
     },
     "scripts/genefox-locate.sh": {
       "mode": "100755",
@@ -106,7 +106,7 @@
     },
     "skills/genefox-reporting/SKILL.md": {
       "mode": "100644",
-      "sha256": "7148e05a11051d577bca234a38931ca573c293af60079314f2d976bc66fdedf3"
+      "sha256": "d4d01999d24ea60901fd4afc72dafadde0f4f13e461ed26962e33feaa55a985c"
     },
     "skills/genefox-reporting/assets/GeneFoxReportMark1200.png": {
       "mode": "100644",
@@ -140,6 +140,6 @@
     "tool_catalogue_sha256": "b19916ec3eae5d76b99135db8258e57a7c6d12620372fe3c3ffdd94f0298e25f"
   },
   "schema_version": 1,
-  "source_commit": "5c827e2d9da39d685d99ad1f6a94f65d7daaad45",
+  "source_commit": "0dd74b298ba6145f321391a7d9ea572d9ec6da14",
   "source_path": "genefox-plugins"
 }

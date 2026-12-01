@@ -13,6 +13,9 @@ if genefox_executable=$(genefox_locate); then
     # sandboxed helper: its default is already the GeneFox group container's Agent Output
     # folder, and a folder outside that container is one it cannot write
     # (genefox_prepare_environment).
+    # Claude Desktop passes the manifest's ${CLAUDE_PLUGIN_DATA} through unexpanded (it has no
+    # plugin data directory), so a value still holding a placeholder counts as unset.
+    case ${GENEFOX_OUTPUT_DIR:-} in *'${'*) unset GENEFOX_OUTPUT_DIR ;; esac
     if [ -z "${GENEFOX_OUTPUT_DIR:-}" ] && [ -n "${HOME:-}" ] && ! genefox_is_sandboxed_app_helper "$genefox_executable"; then
         GENEFOX_OUTPUT_DIR="$HOME/GeneFox/agent-output"
         export GENEFOX_OUTPUT_DIR
