@@ -82,11 +82,11 @@
     },
     "scripts/genefox-launch": {
       "mode": "100755",
-      "sha256": "58587dfa05523f471224c1f8a1803cf61f94e5da5037bb839b0cb19a1fea0104"
+      "sha256": "873c17c1fedad44ab517c4209c452eccd8e5384b5524fbe837c8143049bcdede"
     },
     "scripts/genefox-launch.cmd": {
       "mode": "100644",
-      "sha256": "6de3427c268961eeb2540fbafc2e4cfcdbe77e3925aa72b512dd03230698616e"
+      "sha256": "9493d2493af9866d45e36c4c2e0bafa4c9726ae50e228f31a805cd939d2b4638"
     },
     "scripts/genefox-locate.sh": {
       "mode": "100755",
@@ -140,6 +140,6 @@
     "tool_catalogue_sha256": "b19916ec3eae5d76b99135db8258e57a7c6d12620372fe3c3ffdd94f0298e25f"
   },
   "schema_version": 1,
-  "source_commit": "0dd74b298ba6145f321391a7d9ea572d9ec6da14",
+  "source_commit": "c5b92fbf13aa18a76e4eee5716c1c8b5942e6994",
   "source_path": "genefox-plugins"
 }

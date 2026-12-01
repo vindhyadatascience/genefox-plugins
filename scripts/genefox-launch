@@ -15,7 +15,12 @@ if genefox_executable=$(genefox_locate); then
     # (genefox_prepare_environment).
     # Claude Desktop passes the manifest's ${CLAUDE_PLUGIN_DATA} through unexpanded (it has no
     # plugin data directory), so a value still holding a placeholder counts as unset.
-    case ${GENEFOX_OUTPUT_DIR:-} in *'${'*) unset GENEFOX_OUTPUT_DIR ;; esac
+    # That same client cannot open the output directory either, so figures come back as image
+    # content (GeneFox 1.2+ reads GENEFOX_INLINE_IMAGES; older servers ignore it).
+    case ${GENEFOX_OUTPUT_DIR:-} in
+        *'${'*) unset GENEFOX_OUTPUT_DIR
+                [ -n "${GENEFOX_INLINE_IMAGES:-}" ] || { GENEFOX_INLINE_IMAGES=1; export GENEFOX_INLINE_IMAGES; } ;;
+    esac
     if [ -z "${GENEFOX_OUTPUT_DIR:-}" ] && [ -n "${HOME:-}" ] && ! genefox_is_sandboxed_app_helper "$genefox_executable"; then
         GENEFOX_OUTPUT_DIR="$HOME/GeneFox/agent-output"
         export GENEFOX_OUTPUT_DIR
