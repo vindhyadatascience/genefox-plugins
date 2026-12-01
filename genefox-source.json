@@ -22,7 +22,7 @@
     },
     ".gitattributes": {
       "mode": "100644",
-      "sha256": "3c4c2790fd5080d4b353b68676d9ef0f41824fa02800b8f96029a9159eb62b7f"
+      "sha256": "9a58701c2ad533324b485902e747861f0b2c5d6c450a526368a0a4f488462faa"
     },
     ".mcp.json": {
       "mode": "100644",
@@ -42,7 +42,7 @@
     },
     "README.md": {
       "mode": "100644",
-      "sha256": "4d48f0e4dfe086f001593585684a6b113256fd2b400ec4fbb6cb78c874fcd9de"
+      "sha256": "4bdc554f5a6b79400cc355f9c3031509432f675a198375e64abe95951a648c7b"
     },
     "bin/genefox-check": {
       "mode": "100755",
@@ -136,6 +136,6 @@
     "tool_catalogue_sha256": "b19916ec3eae5d76b99135db8258e57a7c6d12620372fe3c3ffdd94f0298e25f"
   },
   "schema_version": 1,
-  "source_commit": "26a144d30bbdf27c8d09d78f156d279e83c99d49",
+  "source_commit": "8869ce47d2c63d800be02485d541c2db9b160f09",
   "source_path": "genefox-plugins"
 }
