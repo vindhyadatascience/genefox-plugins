@@ -4,6 +4,10 @@
       "mode": "100644",
       "sha256": "b80e76c6d07fecb7f8724e03aa42dbc1cc97c0dfe8189e483f36042f17ab7a80"
     },
+    ".claude-plugin/icon.png": {
+      "mode": "100644",
+      "sha256": "67f8ce4d63ee1fb3b3c002e5614aa734815055f685f6580116c34aa093635222"
+    },
     ".claude-plugin/marketplace.json": {
       "mode": "100644",
       "sha256": "27a6477fdd01f4e4b4b78fdb1a90d4b74da1c4a4bedb9629e632286988472ea2"
@@ -136,6 +140,6 @@
     "tool_catalogue_sha256": "b19916ec3eae5d76b99135db8258e57a7c6d12620372fe3c3ffdd94f0298e25f"
   },
   "schema_version": 1,
-  "source_commit": "8869ce47d2c63d800be02485d541c2db9b160f09",
+  "source_commit": "dab3fb0b74bccc449f158cbf71260ad3474b3658",
   "source_path": "genefox-plugins"
 }
