@@ -744,8 +744,9 @@ chmod 755 "$prefix/bin/genefox"
 # ---- 4a. the per-user Linux helper (--helper) -----------------------------
 if [ "$user_helper" = install ]; then
     g="$prefix/bin/genefox"
-    [ -n "$helper_project" ] || helper_project="$GENEFOX_HELPER_PROJECT"
-    [ -n "$helper_api_key" ] || helper_api_key="$GENEFOX_HELPER_API_KEY"
+    # A released genefox's per-user helper has its own account backend and reads no file:
+    # setup gets a project and key only when --helper-project and
+    # --helper-api-key name a development one. The pinned pair is the hardened service's alone.
     setup=(helper setup)
     if [ -n "$helper_project" ] && [ -n "$helper_api_key" ]; then
         echo "$helper_project" | grep -Eq '^[a-z][a-z0-9-]{4,28}[a-z0-9]$' || die "'$helper_project' is not a Firebase project id"

@@ -17,7 +17,7 @@ inside the GeneFox Mac app.
    Codex does not supply or expand that variable for its MCP server. The check reports
    where `genefox` was found, its version, and whether its scientific resources and
    figure font passed their integrity checks.
-2. **Not found, or older than the plugin minimum (1.1.2):** offer the bundled installer.
+2. **Not found, or older than the plugin minimum (1.1.3):** offer the bundled installer.
    Resolve the installed plugin root as in step 1, then show the exact shell command and
    obtain the user's explicit approval before running `<plugin-root>/scripts/genefox-install`.
    Claude Code can use `"${CLAUDE_PLUGIN_ROOT}/scripts/genefox-install"`; Codex and OpenCode

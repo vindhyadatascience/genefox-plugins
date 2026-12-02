@@ -754,8 +754,11 @@ function Move-LegacyUserHelper {
 function Install-HelperUser($configuration) {
     Assert-NotElevated
     Move-LegacyUserHelper
+    # A released genefox's per-user helper has its own account backend and reads no file,
+    # so setup gets a project and key only when -HelperProject and
+    # -HelperApiKey name a development one; the pinned pair is for the hardened service alone.
     $arguments = @('setup')
-    if ($configuration.Project -and $configuration.ApiKey) {
+    if ($HelperProject -and $HelperApiKey) {
         $arguments += @('--project', $configuration.Project, '--api-key', $configuration.ApiKey)
     }
     if ((Invoke-UserHelper $arguments) -ne 0) { Fail 'genefox helper setup did not finish' }
@@ -772,9 +775,6 @@ function Install-HelperUser($configuration) {
         if ((Invoke-UserHelper @('start')) -ne 0) { Fail 'genefox helper start did not start the helper' }
     }
     Say 'the GeneFox account helper is set up for this account (no administrator approval); it starts when you sign in'
-    if (-not ($configuration.Project -and $configuration.ApiKey)) {
-        Say 'it has no account configuration, so it cannot link yet; re-run with -HelperProject and -HelperApiKey'
-    }
     Say "next: `"$(Get-GenefoxExe)`" helper link"
 }
 
