@@ -20,7 +20,7 @@ if ! genefox_executable=$(genefox_locate); then
 fi
 genefox_prepare_environment "$genefox_executable"
 # Minimum supported CLI release for this plugin.
-genefox_minimum_version=1.1.5
+genefox_minimum_version=1.1.6
 # Current CLI versions answer without resources, models or an MCP startup. The old
 # startup-line fallback keeps the minimum check usable with CLIs lacking --version.
 genefox_reported=$("$genefox_executable" --version 2>/dev/null)
