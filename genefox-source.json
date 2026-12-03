@@ -46,7 +46,7 @@
     },
     "README.md": {
       "mode": "100644",
-      "sha256": "0dacccd44d0b1bcbf1a87b974dc0ab11b296cdec5e3e081c32a546c5dba053d7"
+      "sha256": "77e9246a1a26a357a523184be99e0c47f3ce8203086b285a72b357ec2e78c313"
     },
     "hooks/hooks.json": {
       "mode": "100644",
@@ -70,7 +70,7 @@
     },
     "scripts/genefox-check": {
       "mode": "100755",
-      "sha256": "4017bdbebb54deb0c8255ca827850786c228d460e0f07340da17ddb43b301dc8"
+      "sha256": "bc8c604582be5caf5238c6a39e860ac6d274d25a59c4865e9e539572ab672a31"
     },
     "scripts/genefox-install": {
       "mode": "100755",
@@ -118,7 +118,7 @@
     },
     "skills/genefox-setup/SKILL.md": {
       "mode": "100644",
-      "sha256": "0358073fabbae983646094f69eb9ebf061ea223c04eb739b74ee07dce9fdcbad"
+      "sha256": "3abb36a6c454d319b0dd06955c0086f5390b38ff9e9eb8eb175b7c4fc8c7a693"
     },
     "skills/genefox-survival/SKILL.md": {
       "mode": "100644",
@@ -140,6 +140,6 @@
     "tool_catalogue_sha256": "b19916ec3eae5d76b99135db8258e57a7c6d12620372fe3c3ffdd94f0298e25f"
   },
   "schema_version": 1,
-  "source_commit": "93cee3317a4553ce53fc6ca8d6e01d5e9237ada1",
+  "source_commit": "d9ca39a23f1aca7b3aebfb345a3f441843f3d127",
   "source_path": "genefox-plugins"
 }
