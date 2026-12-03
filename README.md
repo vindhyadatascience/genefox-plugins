@@ -6,7 +6,7 @@ The plugin is Apache-2.0 (see [LICENSE](LICENSE) and [NOTICE](NOTICE)). The Gene
 
 ## CLI setup
 
-This is version 0.1.0 of the plugin. It requires GeneFox CLI 1.1.6 or newer with its
+This is version 0.1.0 of the plugin. It requires GeneFox CLI 1.1.7 or newer with its
 resources. Get the CLI from the [GeneFox downloads page](https://genefox.app/download/)
 and follow the [CLI installation guide](https://genefox.app/docs/install/). You can
 install the plugin first. When the CLI is missing, the setup skill offers this command
@@ -121,7 +121,7 @@ Claude Code writes figures and exports to `${CLAUDE_PLUGIN_DATA}/output` through
 
 ## Troubleshooting
 
-Run `scripts/genefox-check` from the plugin directory. It prints the binary path and version, runs `genefox doctor`, and ends with `doctor: healthy` or `doctor: unhealthy`. It exits 0 only when the binary is found and doctor passes. A SessionStart hook runs `genefox-check --quiet`: it is silent when the CLI is current and healthy, offers one install line when missing, and warns when the CLI is older than 1.1.6 or its version cannot be read. Neither mode installs anything.
+Run `scripts/genefox-check` from the plugin directory. It prints the binary path and version, runs `genefox doctor`, and ends with `doctor: healthy` or `doctor: unhealthy`. It exits 0 only when the binary is found and doctor passes. A SessionStart hook runs `genefox-check --quiet`: it is silent when the CLI is current and healthy, offers one install line when missing, and warns when the CLI is older than 1.1.7 or its version cannot be read. Neither mode installs anything.
 
 - Binary missing or too old: approve the explicit bundled installer command, or set `GENEFOX_BIN` to an existing current executable.
 - Resource or font failures: use a complete install, or point `GENEFOX_RESOURCES` at a complete scientific resources directory.
